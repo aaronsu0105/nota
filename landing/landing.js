@@ -12,7 +12,7 @@
   /* links that wait for their address */
   for (const a of $$('[data-link]')) {
     const url = N[a.dataset.link];
-    if (url) a.href = url;
+    if (url && url !== '#') a.href = new URL(url, HERE).href;
   }
 
   /* one reference pixel, kept in step with the page width */
@@ -253,5 +253,5 @@
   for (const box of $$('[data-ghosts]')) makeGhosts(box, box.dataset.ghosts);
   requestAnimationFrame(moveGhosts);
 
-  window.Nota = { calm, reduced, onView, wireIsland, makeGhosts, ghostsMoved: () => requestAnimationFrame(moveGhosts), link: (el) => { for (const a of $$('[data-link]', el)) { const url = N[a.dataset.link]; if (url) a.href = url; } } };
+  window.Nota = { calm, reduced, onView, wireIsland, makeGhosts, ghostsMoved: () => requestAnimationFrame(moveGhosts), link: (el) => { for (const a of $$('[data-link]', el)) { const url = N[a.dataset.link]; if (url && url !== '#') a.href = new URL(url, HERE).href; } } };
 })();
