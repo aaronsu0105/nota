@@ -1,35 +1,54 @@
-/* WHEEL: where the nine functions sit on the wheel picture (ROSTER_IMAGE in index.html). One layout per picture.
-   circle  the wheel's circle inside the picture: centre x, y and radius, in percent of the picture's width.
-           Everything outside it is masked away.
-   radius  a medallion's radius, in percent of the picture's width.
-   spots   the centre of each medallion, in percent of the picture's width and height. Nudge them here.
-   names   true when the picture has no names on it, so the page writes them under the medallions.
-   Add ?hotspots to the address to see the hotspots drawn over the picture. */
+/* SCENE: the roster picture (ROSTER_IMAGE in index.html) and where its parts sit, measured from the picture itself.
+   size    the picture's own width and height in pixels (it is 3:2)
+   spots   each medallion, in reading order (the top row left to right, then down, which is also the Tab order):
+           x and y its centre in percent of the picture's width and height, r its radius in percent of the width,
+           tip its one line. The names under the medallions are part of the picture.
+   buddy   the buddy as a box (x, y, w, h in percent of width and height): the phone grid shows it at the top
+   ring    the thin ring of light round the buddy (centre and radii, in percent): the light sweep follows it
+   Add ?hotspots to the address to draw the measured circles and the ring over the picture. */
 // this folder: the page's own files are found from here, wherever the page is served from
 const HERE = document.currentScript.src;
-const WHEEL = {
-  // the wheel without names, in use now
-  'assets/roster.webp': {
-    circle: { x: 50, y: 50, r: 50 },
-    radius: 7.6,
-    names: true,
-    spots: {
-      calendar: [50, 17.6], flashcards: [73.4, 25.9], island: [85.3, 47.9], search: [80.3, 70.5], chat: [62.1, 84.8],
-      library: [37.9, 84.8], plan: [19.5, 70.5], grades: [14.8, 47.9], settings: [26.4, 25.9],
-    },
+const SCENE = {
+  image: 'assets/roster-full.webp', small: 'assets/roster-full-768.webp',
+  size: [1536, 1024],
+  spots: {
+    settings: { x: 30.01, y: 25.59, r: 4.62, tip: 'Make it yours.' },
+    calendar: { x: 49.54, y: 18.75, r: 4.56, tip: 'Your week in one calm view.' },
+    flashcards: { x: 69.53, y: 25.59, r: 4.62, tip: 'Decks that organize themselves.' },
+    grades: { x: 16.08, y: 40.23, r: 4.62, tip: 'Know where you stand.' },
+    island: { x: 83.72, y: 40.82, r: 4.62, tip: 'A study world you can walk through.' },
+    plan: { x: 18.03, y: 61.33, r: 4.62, tip: 'Your next steps from your objectives.' },
+    search: { x: 82.03, y: 61.33, r: 4.62, tip: 'Find anything in seconds.' },
+    library: { x: 30.73, y: 76.37, r: 4.69, tip: 'Every lecture, checked off.' },
+    chat: { x: 68.49, y: 76.37, r: 4.69, tip: 'A study partner that knows your courses.' },
   },
-  // the final wheel with its names drawn in: save it as assets/roster-wheel.webp and set ROSTER_IMAGE to that.
-  // Check circle.r against the picture so its gray halo and the smudge at the top right stay outside the circle.
-  'assets/roster-wheel.webp': {
-    circle: { x: 50, y: 50, r: 46 },
-    radius: 6.3,
-    names: false,
-    spots: {
-      calendar: [49.5, 19.7], flashcards: [68.9, 27.8], island: [78.6, 48.3], search: [74.6, 69.3], chat: [59.5, 82.7],
-      library: [39.4, 82.7], plan: [24.4, 69.3], grades: [20.4, 48.3], settings: [30.0, 27.8],
-    },
-  },
+  buddy: { x: 40.4, y: 40.6, w: 18.9, h: 31.4 },
+  ring: { x: 50, y: 50.3, rx: 34.5, ry: 30.6 },
 };
+
+/* The roster at night (ROSTER_IMAGE_NIGHT): the same nine medallions, measured from that picture. It has no names
+   under the medallions, so the page writes them (labels: true). */
+const NIGHT = {
+  image: 'assets/roster-night.webp', small: 'assets/roster-night-768.webp',
+  size: [1536, 1024], labels: true,
+  // It is framed closer than the day picture, so it is shown a little smaller and moved, to put its medallions where
+  // the day ones are: the scene keeps its size when the theme changes. (Fitted to the nine medallions.)
+  fit: { s: 0.895, x: 4.81, y: 6.72 },
+  spots: {
+    settings: { x: 29.72, y: 21.53, r: 5.23 },
+    calendar: { x: 50.23, y: 14.01, r: 5.33 },
+    flashcards: { x: 70.93, y: 21.53, r: 5.26 },
+    grades: { x: 15.72, y: 37.84, r: 5.25 },
+    island: { x: 84.86, y: 37.94, r: 5.19 },
+    plan: { x: 15.4, y: 60.79, r: 5.18 },
+    search: { x: 85.16, y: 61.72, r: 5.4 },
+    library: { x: 28.48, y: 76.51, r: 5.18 },
+    chat: { x: 71.91, y: 77.0, r: 5.27 },
+  },
+  buddy: { x: 39.2, y: 34.5, w: 21.8, h: 40 },
+  ring: { x: 50, y: 49.8, rx: 36.6, ry: 35 },
+};
+for (const id in NIGHT.spots) NIGHT.spots[id].tip = SCENE.spots[id].tip;
 
 /* The nine pages. Every one has the same parts: what it is, a large live example, a few things it does (each
    with a small live example), how it works in three steps, and the way on. */
@@ -286,6 +305,7 @@ const FN = [
         <div class="gr-side">
           <label class="gr-target">Your target<input type="number" min="50" max="100" step="1" value="80" data-target /></label>
           <dl class="gr-nums"><div><dt>So far</dt><dd data-k="so"></dd></div><div><dt>Certain</dt><dd data-k="certain"></dd></div><div><dt>Best you can reach</dt><dd data-k="best"></dd></div></dl>
+          <div class="gr-what"><label for="gr-final">If the rest goes like this</label><div class="gr-slide"><input id="gr-final" type="range" min="0" max="100" step="1" value="75" data-final /><output for="gr-final" data-k="final">75</output></div><p>Course grade then: <b data-k="then"></b></p></div>
         </div>
       </div>
     </div>`,
@@ -337,86 +357,163 @@ const FN = [
 (() => {
   const N = window.NOTA || {};
   const X = window.Nota;
-  const calm = X.calm;
+  const calm = () => document.documentElement.classList.contains('still') || X.reduced; // the rail's toggle can change it at any time
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const at = (path) => new URL(path, HERE).href;
-  const img = N.ROSTER_IMAGE ? at(N.ROSTER_IMAGE) : '';
-  const L = WHEEL[N.ROSTER_IMAGE] || Object.values(WHEEL)[0];
   for (const f of FN) { // pictures the demos share with the rest of the site
-    const fix = (s) => s.replaceAll('src="../assets/', `src="${at('../assets/')}`);
+    const fix = (t) => t.replaceAll('src="../assets/', `src="${at('../assets/')}`);
     f.demo = fix(f.demo);
     for (const c of f.cards) c.m = fix(c.m);
   }
   const byId = Object.fromEntries(FN.map((f, i) => [f.id, { ...f, i }]));
-  const page = $('#fnpage'), wheel = $('#wheel');
+  const page = $('#fnpage'), roster = $('#roster');
+  const EASE = 'cubic-bezier(0.22, 0.8, 0.2, 1)';
 
-  /* the medallion of a function, cut from the wheel picture: the same pixels, as a background */
-  const crop = (id) => {
-    const [x, y] = L.spots[id], R = L.radius;
-    return `background-image:url('${img}');background-size:${(100 / (2 * R)) * 100}% auto;background-position:${((x - R) / (100 - 2 * R)) * 100}% ${((y - R) / (100 - 2 * R)) * 100}%`;
+  /* the picture, and its parts cut from it: the same pixels, as a background. Day or night, with the theme. */
+  let SC, W, H, full, smallPic;
+  const pickScene = () => {
+    SC = document.documentElement.dataset.theme === 'dark' && N.ROSTER_IMAGE_NIGHT ? { ...NIGHT, image: N.ROSTER_IMAGE_NIGHT } : { ...SCENE, image: N.ROSTER_IMAGE || SCENE.image };
+    [W, H] = SC.size;
+    full = at(SC.image); smallPic = at(SC.small);
   };
+  pickScene();
+  // a box of the picture, in its own pixels, shown by an element of the box's shape
+  const cut = (left, top, w, h) => `background-image:url('${full}');background-size:${(W / w) * 100}% auto;background-position:${(left / (W - w)) * 100}% ${(top / (H - h)) * 100}%`;
+  // a medallion; k shrinks the circle and dy moves it, in radii
+  const disc = (id, k = 1, dy = 0) => {
+    const p = SC.spots[id], r = (p.r / 100) * W, rr = r * k;
+    return cut((p.x / 100) * W - rr, (p.y / 100) * H + dy * r - rr, 2 * rr, 2 * rr);
+  };
+  const crop = (id) => disc(id);
+  // The day picture has the names baked in just under each medallion, and the full circle catches the top of that pill.
+  // The phone tiles, the page's big medallion and the flight between them use the medallion without it.
+  const TILE = [0.84, -0.12], MEDAL = [0.9, -0.1];
+  // where that inner circle sits inside a medallion's box on screen
+  const inner = (r, [k, dy]) => {
+    const R = r.width / 2, left = r.left + R - k * R, top = r.top + R + dy * R - k * R;
+    return { left, top, width: 2 * k * R, height: 2 * k * R, right: left + 2 * k * R, bottom: top + 2 * k * R };
+  };
+  const narrow = () => matchMedia('(max-width: 767px), (max-aspect-ratio: 5 / 4)').matches; // as in functions.css
+  const look = (id) => (narrow() ? disc(id, ...TILE) : disc(id, ...MEDAL));
+  const boxOf = (el) => (narrow() ? el.getBoundingClientRect() : inner(el.getBoundingClientRect(), MEDAL)); // its box on screen
+  const pic = (attrs) => `<img src="${full}" srcset="${smallPic} 768w, ${full} 1536w" width="${W}" height="${H}" decoding="async" ${attrs} />`;
+  const ALT = 'Nota’s buddy under a pastel arch, ringed by nine frosted medallions, one for each function';
 
-  /* the wheel under "And everything else.": the picture cropped to its circle, and a real button over each medallion */
-  const isDefault = N.ROSTER_IMAGE === 'assets/roster.webp';
-  const c = L.circle, k = 100 / (2 * c.r);
-  const pic = img
-    ? `<img src="${img}"${isDefault ? ` srcset="${at('assets/roster-560.webp')} 560w, ${img} 1024w" sizes="(max-width: 699px) min(94vw, 520px), min(600px, 88vw)"` : ''} width="1024" height="1024" alt="Nota’s buddy under the arch, ringed by nine medallions, one for each function" loading="lazy" decoding="async" style="width:${k * 100}%;left:${-(c.x - c.r) * k}%;top:${-(c.y - c.r) * k}%" />`
-    : '<span class="ph" aria-hidden="true"></span>';
-  wheel.innerHTML = `<div class="crop">${pic}</div>` +
-    FN.map((f) => {
-      const [x, y] = L.spots[f.id];
-      return `<button class="hs" type="button" data-id="${f.id}" aria-label="${f.name}" style="left:${(x - (c.x - c.r)) * k}%;top:${(y - (c.y - c.r)) * k}%;--size:${2 * L.radius * k}%;--t:var(--${f.tint})"><span class="m" style="${crop(f.id)}"></span>${L.names ? `<span class="name" aria-hidden="true">${f.name}</span>` : ''}</button>`;
-    }).join('');
-  if (/[?&]hotspots\b/.test(location.search)) wheel.classList.add('show-hs');
-  const spot = (id) => $(`.hs[data-id="${id}"]`, wheel);
+  /* the roster: the scene in the "And everything else" section, a button on each medallion */
+  const ids = Object.keys(SCENE.spots);
+  let around = ids;
+  const draw = () => {
+    const B = SC.buddy, RG = SC.ring, F = SC.fit || { s: 1, x: 0, y: 0 };
+    const box = `left:${F.x}%;top:${F.y}%;width:${F.s * 100}%;height:${F.s * 100}%`;
+    const ring = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><filter id="b"><feGaussianBlur stdDeviation="4"/></filter><ellipse cx="${(RG.x / 100) * W}" cy="${(RG.y / 100) * H}" rx="${(RG.rx / 100) * W}" ry="${(RG.ry / 100) * H}" fill="none" stroke="white" stroke-width="12" filter="url(#b)"/></svg>`;
+    roster.style.setProperty('--ring', `url("data:image/svg+xml,${encodeURIComponent(ring)}")`);
+    roster.style.setProperty('--rx', RG.x + '%');
+    roster.style.setProperty('--ry', RG.y + '%');
+    roster.classList.toggle('named', !!SC.labels);
+    const bw = (B.w / 100) * W, bh = (B.h / 100) * H;
+    roster.innerHTML = `<div class="rs-wide"><div class="rs-stage"><div class="rs-move">
+      <div class="rs-pic" style="${box}">${pic(`sizes="min(1280px, 100vw)" alt="${ALT}"`)}</div>
+      <div class="rs-sweep" aria-hidden="true" style="${box}"><i></i></div>
+      ${ids.map((id, n) => {
+        const q = SC.spots[id], f = byId[id], p = { x: +(q.x * F.s + F.x).toFixed(2), y: +(q.y * F.s + F.y).toFixed(2), r: +(q.r * F.s).toFixed(2), tip: q.tip };
+        return `<button class="rs${p.y > 70 ? ' low' : ''}${p.x > 75 ? ' east' : p.x < 25 ? ' west' : ''}" type="button" data-id="${id}" aria-label="${f.name}" aria-describedby="tip-${id}" style="--x:${p.x};--y:${p.y};--r:${p.r};--t:var(--${f.tint});--fl:${(5.2 + (n % 4) * 0.8).toFixed(1)}s;--fd:${(-n * 1.3).toFixed(1)}s"><span class="rs-glow" aria-hidden="true"></span><span class="rs-m" aria-hidden="true" style="${crop(id)}"></span>${SC.labels ? `<span class="rs-name" aria-hidden="true">${f.name}</span>` : ''}<span class="rs-tip" role="tooltip" id="tip-${id}">${p.tip}</span></button>`;
+      }).join('')}
+    </div></div></div>
+    <div class="rs-small">
+      <span class="rs-buddy" aria-hidden="true" style="--ba:${bw.toFixed(1)} / ${bh.toFixed(1)};${cut((B.x / 100) * W, (B.y / 100) * H, bw, bh)}"></span>
+      <ul class="rs-grid">${FN.map((f) => `<li><button class="rt" type="button" data-id="${f.id}"><span class="rt-m" aria-hidden="true" style="${disc(f.id, ...TILE)}"></span><b>${f.name}</b><small>${SC.spots[f.id].tip}</small></button></li>`).join('')}</ul>
+    </div>`;
+    // the rings pop in round the buddy: clockwise from the top
+    const bx = B.x + B.w / 2, by = B.y + B.h / 2;
+    const angle = (id) => { const p = SC.spots[id]; const a = Math.atan2(p.x - bx, -(p.y - by) * (H / W)); return a < 0 ? a + 2 * Math.PI : a; };
+    around = [...ids].sort((a, b) => angle(a) - angle(b));
+  };
+  draw();
+  if (/[?&]hotspots\b/.test(location.search)) roster.classList.add('show-hs');
+  const spot = (id) => $(narrow() ? `.rt[data-id="${id}"] .rt-m` : `.rs[data-id="${id}"] .rs-m`, roster);
+  // the theme changes: the other picture, in place, keeping focus on the same medallion
+  addEventListener('nota:theme', () => {
+    const was = SC.image;
+    pickScene();
+    if (SC.image === was) return;
+    const focused = roster.contains(document.activeElement) ? document.activeElement.dataset.id : null;
+    draw();
+    if (focused) $(`[data-id="${focused}"]`, roster)?.focus({ preventScroll: true });
+  });
 
-  /* routes: #/calendar and so on are the pages; no route is the landing page itself. A page is pushed on top of
-     wherever the visitor was, so the back button (or the Back pill, or Escape) returns there: to the wheel when the
-     page was opened from it. */
+  function enter() {
+    roster.classList.remove('ready');
+    const ready = () => roster.classList.add('ready');
+    if (calm()) return ready();
+    if (narrow()) {
+      $$('.rt', roster).forEach((t, n) => t.animate([{ opacity: 0, translate: '0 12px' }, { opacity: 1, translate: '0 0' }], { duration: 420, delay: 80 + n * 45, easing: EASE, fill: 'backwards' }));
+      return ready();
+    }
+    $('.rs-pic', roster).animate([{ opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1 }], { duration: 900, easing: EASE });
+    const pops = around.map((id, n) => $(`.rs[data-id="${id}"] .rs-glow`, roster).animate([{ opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1.08, offset: 0.7 }, { opacity: 0.55, scale: 1 }], { duration: 620, delay: 420 + n * 80, easing: 'ease-out', fill: 'backwards' }));
+    Promise.all(pops.map((a) => a.finished)).then(ready, ready);
+  }
+  // a very small parallax: the picture follows the pointer by a few pixels, the glow rings a touch more
+  if (!calm() && matchMedia('(pointer: fine)').matches) {
+    const mv = $('.rs-move', roster);
+    let raf = 0, px = 0, py = 0;
+    roster.addEventListener('pointermove', (e) => {
+      const r = roster.getBoundingClientRect();
+      px = ((e.clientX - r.left) / r.width - 0.5) * -8;
+      py = ((e.clientY - r.top) / r.height - 0.5) * -6;
+      raf ||= requestAnimationFrame(() => { raf = 0; mv.style.setProperty('--px', px.toFixed(1) + 'px'); mv.style.setProperty('--py', py.toFixed(1) + 'px'); });
+    }, { passive: true });
+    roster.addEventListener('pointerleave', () => { mv.style.setProperty('--px', '0px'); mv.style.setProperty('--py', '0px'); });
+  }
+  // the entrance plays once, when the scene first comes into view
+  if ('IntersectionObserver' in window) {
+    roster.classList.add('waiting');
+    const io = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      roster.classList.remove('waiting');
+      enter();
+    }, { threshold: 0.25 });
+    io.observe(roster);
+  } else roster.classList.add('ready');
+
+  /* routes: #/calendar and so on are the pages, each pushed on top of the landing page, so the back button (or Back,
+     or Escape) returns to it, with the scene where it was. */
   const routeOf = () => { const m = /^#\/([\w-]+)/.exec(location.hash); return m ? m[1] : null; };
   const push = (r) => history.pushState({ nota: 1 }, '', '#/' + r);
   const bare = () => location.pathname + location.search;
   let pendingFrom = null, current = null, opener = null;
-
   const goBack = () => {
     if (history.state && history.state.nota) history.back();
     else { history.replaceState(null, '', bare()); render(); }
   };
-  const showWheel = () => wheel.scrollIntoView({ block: 'center', behavior: 'instant' });
-  // Arriving at an address: the page above the wheel is still settling (fonts, pictures), so centre the wheel again
-  // once it has, unless the visitor has scrolled or clicked meanwhile.
-  const showWheelOnArrival = () => {
-    showWheel();
-    let moved = false;
-    const stop = () => { moved = true; };
-    for (const t of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(t, stop, { once: true, passive: true, capture: true });
-    const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise((r) => addEventListener('load', r, { once: true }));
-    loaded.then(() => document.fonts.ready).then(() => requestAnimationFrame(() => { if (!moved) showWheel(); }));
-  };
+  const unlock = () => { if (!page.open) document.body.classList.remove('locked'); };
+  const toScene = () => $('#everything').scrollIntoView({ block: 'start', behavior: 'instant' });
+
   // A second Escape in a row can close the page without asking first; the address follows when it does.
   page.addEventListener('close', () => {
     if (!current || page.open) return;
     current = null; page.className = 'fnpage'; page.innerHTML = '';
-    document.body.classList.remove('locked');
+    unlock();
     history.replaceState(history.state, '', bare());
   });
   page.addEventListener('cancel', (e) => { e.preventDefault(); goBack(); });
-  wheel.addEventListener('click', (e) => {
-    const b = e.target.closest('.hs');
+  roster.addEventListener('click', (e) => {
+    const b = e.target.closest('.rs, .rt');
     if (!b) return;
-    pendingFrom = { id: b.dataset.id, el: b };
+    pendingFrom = { id: b.dataset.id, rect: boxOf($('.rs-m, .rt-m', b)), look: look(b.dataset.id) };
     opener = b;
     push(b.dataset.id);
     render();
   });
-  // links to a function from elsewhere on the page (the Library link in the nav)
+  // links to a function, or to all of them, from elsewhere on the page (the Library link in the nav)
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#/"]');
     if (!a || e.defaultPrevented || page.contains(a)) return;
     e.preventDefault();
     const r = a.getAttribute('href').slice(2);
-    if (!byId[r]) { showWheel(); return; }
+    if (!byId[r]) { toScene(); return; }
     opener = a;
     push(r);
     render();
@@ -425,7 +522,11 @@ const FN = [
   function render() {
     const r = routeOf();
     if (r && byId[r]) { if (current !== r) openPage(byId[r]); return; }
-    if (r) { history.replaceState(history.state, '', r === 'all' ? '#everything' : bare()); if (r === 'all') showWheelOnArrival(); }
+    if (r) { // #/functions, or the older #/all: the scene, on the page
+      history.replaceState(history.state, '', bare());
+      if (page.open && current) closePage(); else toScene();
+      return;
+    }
     if (page.open && current) closePage();
   }
 
@@ -446,7 +547,7 @@ const FN = [
               <h1 class="st" id="fn-title" tabindex="-1">${f.name}</h1>
               <p class="fn-line st">${f.line}</p>
             </div>
-            <div class="fn-medal" aria-hidden="true"><span style="${crop(f.id)}"></span></div>
+            <div class="fn-medal" aria-hidden="true"><span style="${disc(f.id, ...MEDAL)}"></span></div>
           </div>
         </header>
         <section class="fn-demo glass st" aria-label="${f.name}, a live example">${f.demo}</section>
@@ -466,11 +567,11 @@ const FN = [
     INIT[f.id]?.(page);
   };
 
-  const EASE = 'cubic-bezier(0.22, 0.8, 0.2, 1)';
-  const fly = (r, id) => {
+  // the flying medallion: a crop of the picture, from the exact spot it leaves
+  const fly = (r, style) => {
     const el = document.createElement('div');
     el.className = 'fly';
-    el.setAttribute('style', `${crop(id)};left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`);
+    el.setAttribute('style', `${style};left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`);
     page.appendChild(el);
     return el;
   };
@@ -483,7 +584,7 @@ const FN = [
   const toward = (from, to) => `translate(${to.left + to.width / 2 - (from.left + from.width / 2)}px, ${to.top + to.height / 2 - (from.top + from.height / 2)}px) scale(${to.width / from.width})`;
 
   async function openPage(f) {
-    const from = pendingFrom && pendingFrom.id === f.id ? pendingFrom.el : null;
+    const from = pendingFrom && pendingFrom.id === f.id ? pendingFrom : null;
     pendingFrom = null;
     const swapping = page.open;
     current = f.id;
@@ -493,7 +594,13 @@ const FN = [
     page.scrollTop = 0;
     X.ghostsMoved();
     const settle = () => $('#fn-title', page).focus({ preventScroll: true });
-    if (calm) { page.classList.add('built'); settle(); return; }
+    if (calm()) {
+      // less motion: a quick fade instead of the flight
+      page.classList.add('built');
+      if (!swapping) page.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: 'linear' });
+      settle();
+      return;
+    }
     if (!from) {
       // straight from an address, or the next function: the page fades up and builds in
       page.animate([{ opacity: swapping ? 0.4 : 0 }, { opacity: 1 }], { duration: swapping ? 300 : 420, easing: 'ease-out' });
@@ -501,13 +608,14 @@ const FN = [
       settle();
       return;
     }
-    // the medallion grows into the page: its colour opens out from it, the medallion flies to its place, the wheel fades
+    // the medallion leaves its exact spot and grows into the page: the page's colour opens out from it, the medallion
+    // flies to its place on the page, and the roster fades behind
     page.classList.add('wait-medal');
-    const r0 = from.getBoundingClientRect(), r1 = $('.fn-medal span', page).getBoundingClientRect();
-    const bg = $('.fn-bg', page), clone = fly(r0, f.id);
+    const r0 = from.rect, r1 = $('.fn-medal span', page).getBoundingClientRect();
+    const bg = $('.fn-bg', page), clone = fly(r0, from.look);
     const grow = bg.animate([{ clipPath: circle(r0, false) }, { clipPath: circle(r0, true) }], { duration: 640, easing: EASE });
     const move = clone.animate([{ transform: 'none' }, { transform: toward(r0, r1) }], { duration: 780, easing: EASE, fill: 'forwards' });
-    wheel.animate([{ opacity: 1, scale: 1 }, { opacity: 0, scale: 0.96 }], { duration: 380, easing: 'ease-out', fill: 'forwards' });
+    roster.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'ease-out', fill: 'forwards' });
     setTimeout(() => page.classList.add('built'), 280);
     settle();
     await Promise.all([grow.finished, move.finished]).catch(() => {});
@@ -519,36 +627,42 @@ const FN = [
   async function closePage() {
     const id = current, back = opener;
     current = null; opener = null;
-    const s = spot(id), r1 = s.getBoundingClientRect();
-    const onScreen = r1.width > 0 && r1.bottom > 0 && r1.top < innerHeight;
+    const s = spot(id), r1 = s ? boxOf(s) : null;
+    const onScreen = r1 && r1.width > 0 && r1.bottom > 0 && r1.top < innerHeight;
     const done = () => {
       page.close(); page.className = 'fnpage'; page.innerHTML = '';
       page.getAnimations().forEach((a) => a.cancel());
-      wheel.getAnimations().forEach((a) => a.cancel());
-      document.body.classList.remove('locked');
-      const to = back && back.isConnected ? back : onScreen ? s : null;
-      if (to) to.focus({ preventScroll: true });
+      roster.getAnimations().forEach((a) => a.cancel());
+      unlock();
+      const to = back && back.isConnected ? back : onScreen ? $(`[data-id="${id}"]`, roster) : null;
+      if (to && to.offsetParent) to.focus({ preventScroll: true });
     };
-    if (calm) return done();
+    if (calm()) {
+      roster.getAnimations().forEach((a) => a.cancel());
+      await page.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: 'linear', fill: 'forwards' }).finished.catch(() => {});
+      if (current) { page.getAnimations().forEach((a) => a.cancel()); return; }
+      return done();
+    }
     if (!onScreen) {
       // opened from somewhere else on the page: the page just fades away
+      roster.getAnimations().forEach((a) => a.cancel());
       await page.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => {});
       if (current) { page.getAnimations().forEach((a) => a.cancel()); return; }
       return done();
     }
-    // back to the wheel: the page folds back into its medallion
-    wheel.getAnimations().forEach((a) => a.cancel());
+    // back to the roster: the page folds back into its medallion, which flies home to the same spot
+    roster.getAnimations().forEach((a) => a.cancel());
     const medal = $('.fn-medal span', page), r0 = medal.getBoundingClientRect();
     page.classList.add('leaving');
     page.classList.remove('built');
     const bg = $('.fn-bg', page);
     const shrink = bg.animate([{ clipPath: circle(r1, true) }, { clipPath: circle(r1, false), offset: 0.85 }, { clipPath: circle(r1, false), opacity: 0 }], { duration: 560, easing: EASE, fill: 'forwards' });
     if (r0.bottom > 0 && r0.top < innerHeight) {
-      const clone = fly(r1, id);
+      const clone = fly(r1, look(id));
       medal.style.visibility = 'hidden';
       clone.animate([{ transform: toward(r1, r0) }, { transform: 'none' }], { duration: 520, easing: EASE, fill: 'forwards' });
     }
-    wheel.animate([{ opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1 }], { duration: 420, delay: 120, easing: 'ease-out', fill: 'backwards' });
+    roster.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: 120, easing: 'ease-out', fill: 'backwards' });
     await shrink.finished.catch(() => {});
     if (current) return; // another page opened meanwhile
     done();
@@ -581,7 +695,7 @@ const FN = [
       // a narrow week starts Monday to Friday, so every block has room for its name
       if ($('.cal-main', root).clientWidth < 480) { week.dataset.weekends = 'hidden'; $('[data-weekends]', root).setAttribute('aria-checked', 'true'); }
       const d = $('[data-drift]', root);
-      if (calm) d.classList.add('go'); else later(() => d.classList.add('go'), 1600);
+      if (calm()) d.classList.add('go'); else later(() => d.classList.add('go'), 1600);
       $('[data-colour]', root).addEventListener('pick', (e) => ($('.m-colour', root).dataset.mode = e.detail));
     },
     flashcards(root) {
@@ -651,7 +765,7 @@ const FN = [
       draw();
       const WORDS = 'membrane potential';
       const type = (i) => { if (q.value !== WORDS.slice(0, i - 1) && i > 0) return; q.value = WORDS.slice(0, i); draw(); if (i < WORDS.length) later(() => type(i + 1), 70); };
-      if (calm) { q.value = WORDS; draw(); } else later(() => type(1), 900);
+      if (calm()) { q.value = WORDS; draw(); } else later(() => type(1), 900);
     },
     chat(root) {
       const A = {
@@ -669,7 +783,7 @@ const FN = [
         dots.className = 'typing'; dots.innerHTML = '<i></i><i></i><i></i>'; dots.setAttribute('aria-label', 'Writing');
         log.appendChild(dots);
         log.scrollTop = log.scrollHeight;
-        later(() => { dots.remove(); log.insertAdjacentHTML('beforeend', `<div class="bubble them"><p>${them}</p>${src ? `<p class="src">${src}</p>` : ''}</div>`); log.scrollTop = log.scrollHeight; busy = false; }, calm ? 0 : 1100);
+        later(() => { dots.remove(); log.insertAdjacentHTML('beforeend', `<div class="bubble them"><p>${them}</p>${src ? `<p class="src">${src}</p>` : ''}</div>`); log.scrollTop = log.scrollHeight; busy = false; }, calm() ? 0 : 1100);
       };
       $('.ch-chips', root).addEventListener('click', (e) => { const b = e.target.closest('[data-ask]'); if (b) say(...A[b.dataset.ask]); });
       $('.ch-ask', root).addEventListener('submit', (e) => {
@@ -685,7 +799,15 @@ const FN = [
     library(root) {
       const ring = $('.li-ring .arc', root), num = $('[data-done]', root);
       const count = () => { const n = $$('.li-row .tick[aria-pressed="true"]', root).length; num.textContent = n; ring.style.strokeDasharray = `${(n / 6) * 100} 100`; };
-      for (const b of $$('.li-row .tick', root)) b.addEventListener('click', () => { if (pressTick(b)) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } count(); });
+      const party = (el, n, spread) => { const r = el.getBoundingClientRect(); window.Nota?.alive?.burst(r.left + r.width / 2, r.top + r.height / 2, n, spread, document.body, true); };
+      for (const b of $$('.li-row .tick', root)) b.addEventListener('click', () => {
+        if (pressTick(b)) {
+          b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+          party(b, 8, 34);
+          if ($$('.li-row .tick[aria-pressed="false"]', root).length === 0) setTimeout(() => party($('.li-ring svg', root), 16, 70), 350);
+        }
+        count();
+      });
       const tabs = $$('[role=tab]', root);
       for (const t of tabs) t.addEventListener('click', () => {
         for (const o of tabs) o.setAttribute('aria-selected', String(o === t));
@@ -716,13 +838,33 @@ const FN = [
       let ci = 0;
       const body = $('tbody', root), say = $('.gr-say', root), bar = $('.gr-bar', root), target = $('[data-target]', root);
       const fmt = (v) => (Math.abs(v - Math.round(v)) < 0.05 ? String(Math.round(v)) : v.toFixed(1));
+      const final = $('[data-final]', root);
+      // a number counts up (or down) to its new value
+      const shown = new Map();
+      const count = (el, v) => {
+        if (v == null) { el.textContent = '–'; shown.delete(el); return; }
+        const from = shown.has(el) ? shown.get(el) : v;
+        shown.set(el, v);
+        if (calm() || Math.abs(from - v) < 0.05) { el.textContent = fmt(v); return; }
+        const t0 = performance.now(), D = 420;
+        const step = (t) => {
+          if (shown.get(el) !== v) return;
+          const k = Math.min(1, (t - t0) / D), e = 1 - (1 - k) ** 3;
+          el.textContent = fmt(from + (v - from) * e);
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+        setTimeout(() => { if (shown.get(el) === v) el.textContent = fmt(v); }, D + 60);
+      };
       const calc = () => {
         const items = COURSES[ci], t = Math.max(0, Math.min(100, +target.value || 0));
         const back = items.filter((x) => x[2] != null), wBack = back.reduce((a, x) => a + x[1], 0), pts = back.reduce((a, x) => a + (x[1] * x[2]) / 100, 0), left = 100 - wBack;
         const so = wBack ? (pts / wBack) * 100 : null, need = left ? ((t - pts) / left) * 100 : null;
-        $('[data-k=so]', root).textContent = so == null ? '–' : fmt(so);
-        $('[data-k=certain]', root).textContent = fmt(pts);
-        $('[data-k=best]', root).textContent = fmt(pts + left);
+        count($('[data-k=so]', root), so);
+        count($('[data-k=certain]', root), pts);
+        count($('[data-k=best]', root), pts + left);
+        $('[data-k=final]', root).textContent = final.value;
+        count($('[data-k=then]', root), pts + (left * +final.value) / 100);
         const first = so == null ? 'Nothing is back yet.' : `You have ${fmt(so)} on what’s back so far.`;
         const second = need == null ? `Your course grade is ${fmt(pts)}.` : need <= 0 ? `Your target of ${fmt(t)} is already secured.` : need > 100 ? `Your target of ${fmt(t)} is out of reach now; the best you can still reach is ${fmt(pts + left)}.` : `To reach ${fmt(t)} in the course, you need an average of ${fmt(need)} on what’s left.`;
         say.textContent = `${first} ${second}`;
@@ -734,6 +876,7 @@ const FN = [
       };
       body.addEventListener('input', (e) => { const i = e.target.closest('input'); if (!i) return; COURSES[ci][+i.dataset.r][2] = i.value === '' ? null : Math.max(0, Math.min(100, +i.value)); calc(); });
       target.addEventListener('input', calc);
+      final.addEventListener('input', calc);
       const tabs = $$('[role=tab]', root);
       for (const t of tabs) t.addEventListener('click', () => { ci = +t.dataset.c; for (const o of tabs) o.setAttribute('aria-selected', String(o === t)); table(); });
       table();
@@ -758,11 +901,10 @@ const FN = [
     },
   };
 
-  /* history: on a direct visit to a function, the landing page goes underneath it, scrolled to the wheel, so back
-     returns to the wheel */
+  /* history: on a direct visit to a function, the roster goes underneath it, so back (and Back) return to it */
   addEventListener('popstate', render);
   addEventListener('hashchange', render);
   const first = routeOf();
-  if (first && byId[first]) { history.replaceState({ nota: 0 }, '', '#everything'); showWheelOnArrival(); push(first); }
+  if (first && byId[first]) { history.replaceState({ nota: 0 }, '', bare()); toScene(); push(first); }
   render();
 })();

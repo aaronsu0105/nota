@@ -20,24 +20,6 @@
   setU();
   addEventListener('resize', setU, { passive: true });
 
-  /* pointer parallax on the hero cards */
-  const hero = $('#home');
-  if (!calm && matchMedia('(pointer: fine)').matches) {
-    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
-    const step = () => {
-      x += (tx - x) * 0.08; y += (ty - y) * 0.08;
-      hero.style.setProperty('--px', x.toFixed(4));
-      hero.style.setProperty('--py', y.toFixed(4));
-      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.001 ? requestAnimationFrame(step) : 0;
-    };
-    addEventListener('pointermove', (e) => {
-      if (scrollY > hero.offsetHeight) return;
-      tx = (e.clientX / innerWidth - 0.5) * 2;
-      ty = (e.clientY / innerHeight - 0.5) * 2;
-      if (!raf) raf = requestAnimationFrame(step);
-    }, { passive: true });
-  }
-
   /* the rail follows the scroll */
   const spyLinks = $$('#rail a[data-spy]');
   const spySections = spyLinks.map((a) => document.getElementById(a.dataset.spy));
@@ -71,37 +53,6 @@
       } else if (!e.isIntersecting && job.repeat) job.fn(false);
     }
   }, { threshold: [0, 0.15, 0.35, 0.5] });
-
-  /* calendar: hide weekends, and the missed study block drifts to today */
-  const week = $('.week');
-  const sw = $('#hide-weekends');
-  sw.addEventListener('click', () => {
-    const on = sw.getAttribute('aria-checked') !== 'true';
-    sw.setAttribute('aria-checked', String(on));
-    week.dataset.weekends = on ? 'hidden' : 'shown';
-  });
-  const drift = $('#drift');
-  onView($('#week'), () => setTimeout(() => drift.classList.add('go'), calm ? 0 : 900));
-
-  /* flashcards: the card turns over on its own until someone turns it */
-  const fc = $('.fc');
-  const flipBtn = $('#flip-btn');
-  const front = $('.face.front'), back = $('.face.back');
-  const setFlip = (on) => {
-    fc.classList.toggle('flipped', on);
-    flipBtn.setAttribute('aria-pressed', String(on));
-    flipBtn.textContent = on ? 'Show question' : 'Show answer';
-    front.setAttribute('aria-hidden', String(on));
-    back.setAttribute('aria-hidden', String(!on));
-  };
-  let auto = 0, touched = false;
-  flipBtn.addEventListener('click', () => { touched = true; clearInterval(auto); setFlip(!fc.classList.contains('flipped')); });
-  if (!calm) {
-    onView($('#flipper'), (inView) => {
-      clearInterval(auto);
-      if (inView && !touched) auto = setInterval(() => setFlip(!fc.classList.contains('flipped')), 4200);
-    }, { repeat: true, threshold: 0.5 });
-  }
 
   /* island: the real island from the app, live in the page. It loads as it comes near, and the page keeps
      scrolling over it until the visitor clicks into it. Used here and on the Island map page. */
@@ -163,18 +114,6 @@
   };
   addEventListener('message', (e) => e.data === 'nota-island-close' && document.fullscreenElement && document.exitFullscreen());
   wireIsland($('#island-view'));
-
-  /* chat: question, typing, answer (again each time it comes back into view) */
-  const chat = $('#chat-demo');
-  let timers = [];
-  onView(chat, (inView) => {
-    timers.forEach(clearTimeout); timers = [];
-    if (!inView) { chat.className = chat.className.replace(/\s?s\d/g, ''); return; }
-    if (calm) { chat.classList.add('s1', 's3'); return; }
-    chat.classList.add('s1');
-    timers.push(setTimeout(() => chat.classList.add('s2'), 650));
-    timers.push(setTimeout(() => { chat.classList.remove('s2'); chat.classList.add('s3'); }, 2300));
-  }, { repeat: !calm, threshold: 0.5 });
 
   for (const el of $$('.reveal')) io.observe(el);
   for (const el of once.keys()) io.observe(el);
