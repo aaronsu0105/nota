@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Nota: your week, made calm</title>
+<meta name="description" content="Nota is a calm study app for science students: a calendar, flashcards, a study island and a chat that knows your courses." />
+<meta name="theme-color" content="#cee5f2" />
+<link rel="icon" href="../assets/icon-64.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..600&display=swap" rel="stylesheet" />
+<link rel="preload" as="image" href="assets/plate.webp" fetchpriority="high" />
+<link rel="stylesheet" href="landing.css" />
+<link rel="stylesheet" href="functions.css" />
+<script>
+  /* The three things to fill in. */
+  window.NOTA = {
+    DOWNLOAD_URL: 'https://github.com/aaronsu0105/nota/releases/latest/download/Nota-Setup.exe',
+    WEB_APP_URL: '#',
+    ROSTER_IMAGE: 'assets/roster.webp' // leave '' to show the frosted placeholder circle
+  };
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    if (/[?&]still\b/.test(location.search)) d.classList.add('still');
+    var w = d.clientWidth || window.innerWidth;
+    d.style.setProperty('--u', (w / 1344) + 'px');
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#calendar">Skip to the features</a>
+
+<header class="nav glass" id="nav">
+  <a class="brand" href="#home" aria-label="Nota, back to the top">
+    <svg class="sprout" viewBox="0 0 29 28" aria-hidden="true">
+      <path d="M14.6 27.2V14.4" stroke="#6a905a" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+      <path d="M14.2 15.2C9.6 15.6 3.6 13.6 1.4 6.6 7.2 5.4 12.6 7.8 14.2 15.2Z" fill="#89b85e"/>
+      <path d="M14.2 15.2C9.6 15.6 3.6 13.6 1.4 6.6" stroke="#6a905a" stroke-width=".9" fill="none" opacity=".55"/>
+      <path d="M15 14.2C15.4 7.4 20.2 1.8 27.8 1.6 27.6 9.2 22 14.2 15 14.2Z" fill="#9dc278"/>
+      <path d="M15 14.2C17.6 9 21.6 5.2 27.8 1.6" stroke="#6a905a" stroke-width=".9" fill="none" opacity=".5"/>
+    </svg>
+    <span class="word">Nota</span>
+  </a>
+  <nav class="links" aria-label="Main">
+    <a href="#calendar">Calendar</a>
+    <a href="#flashcards">Flashcards</a>
+    <a href="#/library">Library</a>
+    <a href="#chat">Chat</a>
+  </nav>
+  <a class="pill line" data-link="WEB_APP_URL" href="#">Open web app</a>
+  <a class="pill black" data-link="DOWNLOAD_URL" href="#">Get Nota</a>
+</header>
+
+<nav class="rail glass" id="rail" aria-label="Sections">
+  <a href="#home" data-spy="home" aria-label="Home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.6 12 4l8 6.6V19a1.6 1.6 0 0 1-1.6 1.6h-3.6v-5.4H9.2v5.4H5.6A1.6 1.6 0 0 1 4 19z"/></svg>
+    <span class="tip">Home</span>
+  </a>
+  <a href="#calendar" data-spy="calendar" aria-label="Calendar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="5" width="16.8" height="15.4" rx="2.6"/><path d="M3.6 9.6h16.8M8 3v4M16 3v4"/><path class="dots" d="M8 13h.01M12 13h.01M16 13h.01M8 16.6h.01M12 16.6h.01"/></svg>
+    <span class="tip">Calendar</span>
+  </a>
+  <a href="#flashcards" data-spy="flashcards" aria-label="Flashcards">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="3.6" width="11.6" height="15.6" rx="2.2"/><path d="M15 6.6l3.4.9a2.2 2.2 0 0 1 1.6 2.7l-2.8 10.4a2.2 2.2 0 0 1-2.7 1.6L9 20.6"/></svg>
+    <span class="tip">Flashcards</span>
+  </a>
+  <a href="#island" data-spy="island" aria-label="Island map">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 6.6 9 4.2l6 2.4 5.4-2.4v13.2L15 19.8l-6-2.4-5.4 2.4z"/><path d="M9 4.2v13.2M15 6.6v13.2"/></svg>
+    <span class="tip">Island map</span>
+  </a>
+  <a href="#chat" data-spy="chat" aria-label="Chat">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c4.8 0 8.4 3.1 8.4 7.1S16.8 18.2 12 18.2c-1 0-2-.1-2.9-.4L5 20l.9-3.9C4.4 14.8 3.6 13 3.6 11.1 3.6 7.1 7.2 4 12 4z"/></svg>
+    <span class="tip">Chat</span>
+  </a>
+  <a href="#everything" data-spy="everything" aria-label="All functions">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.6" height="6.6" rx="1.8"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.8"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.8"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.8"/></svg>
+    <span class="tip">All functions</span>
+  </a>
+</nav>
+
+<main>
+  <section class="hero" id="home" aria-labelledby="h-hero">
+    <div data-ghosts="hero"></div>
+    <div class="copy">
+      <h1 id="h-hero">Your week,<br />made <em>calm.</em></h1>
+      <p class="sub">The calendar and study space<br />where you track everything.</p>
+      <a class="pill black big" data-link="DOWNLOAD_URL" href="#">Get Nota <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M.8 6h10M6.6 1.8 10.8 6 6.6 10.2" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="scene">
+      <img class="plate" src="assets/plate.webp" width="1536" height="864" alt="Nota's felt study buddy standing under a pastel arch, surrounded by floating study things: a calendar, a microscope, a DNA strand, a pencil and the sun" fetchpriority="high" decoding="async" />
+      <div class="float f-today" style="--d:6">
+        <div class="card glass today" role="group" aria-label="Today">
+          <svg class="cal-ic" viewBox="0 0 15 16" aria-hidden="true"><rect x=".9" y="2" width="13.2" height="13.1" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M.9 6.2h13.2" stroke="currentColor" stroke-width="1.5"/><path d="M1 3.4a1.6 1.6 0 0 1 1.6-1.6h9.8A1.6 1.6 0 0 1 14 3.4v2.8H1z" fill="currentColor"/><path d="M4.4.6v2.6M10.6.6v2.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><g fill="currentColor"><rect x="3.4" y="8.2" width="1.7" height="1.6" rx=".4"/><rect x="6.65" y="8.2" width="1.7" height="1.6" rx=".4"/><rect x="9.9" y="8.2" width="1.7" height="1.6" rx=".4"/><rect x="3.4" y="11.3" width="1.7" height="1.6" rx=".4"/><rect x="6.65" y="11.3" width="1.7" height="1.6" rx=".4"/></g></svg>
+          <p class="t-head">Today</p>
+          <p class="t-item one"><i style="--c:var(--lav)"></i>Review lecture 3</p>
+          <p class="t-item two"><i style="--c:var(--rose)"></i>Pathology quiz at 2 pm</p>
+        </div>
+      </div>
+      <div class="float f-search" style="--d:8">
+        <div class="card glass search" role="img" aria-label="Search: when is my midterm?">
+          <svg viewBox="0 0 15 15" aria-hidden="true"><circle cx="6.3" cy="6.3" r="5" fill="none" stroke="currentColor" stroke-width="1.45"/><path d="m10 10 4 4" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/></svg>
+          <span>when is my midterm?</span>
+        </div>
+      </div>
+      <div class="float f-flash" style="--d:10">
+        <div class="card glass flash" role="group" aria-label="Flashcard">
+          <p>What does the resting<br />membrane potential<br />depend on?</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feat" id="calendar" aria-labelledby="h-cal" style="--glow:var(--sky)">
+    <div data-ghosts="calendar"></div>
+    <div class="text reveal">
+      <p class="label"><i></i>Calendar</p>
+      <h2 id="h-cal">Your week, without the <em>juggling.</em></h2>
+      <p>Lectures, deadlines and study blocks in one calm view. Hide weekends, and missed study drifts forward instead of piling up.</p>
+    </div>
+    <div class="demo glass reveal" id="week">
+      <div class="demo-head">
+        <p class="demo-title">December 7 to 13</p>
+        <button class="switch" type="button" role="switch" aria-checked="true" id="hide-weekends"><span class="track" aria-hidden="true"><span class="knob"></span></span>Hide weekends</button>
+      </div>
+      <div class="week" data-weekends="hidden">
+        <div class="hours" aria-hidden="true"><span>9</span><span>11</span><span>13</span><span>15</span></div>
+        <div class="days" aria-hidden="true">
+          <span>Mon <b>7</b></span><span class="is-today">Tue <b>8</b></span><span>Wed <b>9</b></span><span>Thu <b>10</b></span><span>Fri <b>11</b></span><span class="we">Sat <b>12</b></span><span class="we">Sun <b>13</b></span>
+        </div>
+        <div class="grid" role="list" aria-label="This week">
+          <div class="today-col" aria-hidden="true"></div>
+          <p class="ev lec" role="listitem" style="--d:0;--h:9;--len:2;--c:var(--mint)"><b><span class="l">Physiology</span><span class="s" aria-hidden="true">Physio</span></b> lecture</p>
+          <p class="ev lec" role="listitem" style="--d:1;--h:10;--len:2;--c:var(--rose)"><b><span class="l">Pathology</span><span class="s" aria-hidden="true">Patho</span></b> lecture</p>
+          <p class="ev due short" role="listitem" style="--d:1;--h:14;--len:1;--c:var(--rose)"><b>Quiz</b> 2 pm</p>
+          <p class="ev lec" role="listitem" style="--d:2;--h:9;--len:2;--c:var(--lav)"><b>Biochem</b> lecture</p>
+          <p class="ev study" role="listitem" style="--d:2;--h:13;--len:2;--c:var(--lav)"><b>Study</b> enzymes</p>
+          <p class="ev lec" role="listitem" style="--d:3;--h:11;--len:2;--c:var(--sun)"><b>Anatomy</b> lab</p>
+          <p class="ev due short" role="listitem" style="--d:4;--h:10;--len:1;--c:var(--sun)"><b><span class="l">Lab report</span><span class="s" aria-hidden="true">Report</span></b> due</p>
+          <p class="ev lec" role="listitem" style="--d:4;--h:13;--len:2;--c:var(--mint)"><b><span class="l">Physiology</span><span class="s" aria-hidden="true">Physio</span></b> lecture</p>
+          <p class="ev study we" role="listitem" style="--d:5;--h:10;--len:2;--c:var(--mint)"><b>Review</b> cards</p>
+          <p class="ev study drift short" role="listitem" id="drift" style="--d:0;--h:14;--len:1;--c:var(--terra)"><b>Read</b> ch. 4<span class="moved"><span class="l">from Monday</span><span class="s" aria-hidden="true">from Mon</span></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feat flip" id="flashcards" aria-labelledby="h-cards" style="--glow:var(--lav)">
+    <div data-ghosts="flashcards"></div>
+    <div class="text reveal">
+      <p class="label"><i></i>Flashcards</p>
+      <h2 id="h-cards">Cards that organize <em>themselves.</em></h2>
+      <p>Drop in a lecture and Nota writes plain front and back cards, finds the best diagram for each, and keeps every deck on a tidy shelf.</p>
+    </div>
+    <div class="demo glass reveal cards-demo">
+      <ul class="shelf" aria-label="Deck shelf">
+        <li style="--c:var(--mint)"><b>Physiology</b><span>48 cards</span></li>
+        <li style="--c:var(--rose)"><b>Pathology</b><span>36 cards</span></li>
+        <li style="--c:var(--lav)" class="on"><b>Biochemistry</b><span>52 cards</span></li>
+        <li style="--c:var(--sun)"><b>Anatomy</b><span>29 cards</span></li>
+      </ul>
+      <div class="flipper" id="flipper">
+        <div class="fc">
+          <div class="face front">
+            <p class="meta">Biochemistry, lecture 2</p>
+            <p class="q">Where in the cell does glycolysis happen?</p>
+          </div>
+          <div class="face back" aria-hidden="true">
+            <svg class="diagram" viewBox="0 0 120 84" aria-hidden="true">
+              <ellipse cx="60" cy="42" rx="56" ry="38" fill="#f1d9d2" stroke="#c9887a" stroke-width="1.6"/>
+              <ellipse cx="60" cy="42" rx="56" ry="38" fill="url(#cyto)"/>
+              <circle cx="38" cy="40" r="12" fill="#e4c7c8" stroke="#b98a8e" stroke-width="1.4"/>
+              <ellipse cx="82" cy="30" rx="13" ry="7" fill="#d9e6dd" stroke="#8eab9c" stroke-width="1.4" transform="rotate(-18 82 30)"/>
+              <path d="M72 31c3-4 6 4 9 0s6 4 9 0" fill="none" stroke="#8eab9c" stroke-width="1.1" transform="rotate(-18 82 30)"/>
+              <ellipse cx="78" cy="58" rx="11" ry="6" fill="#d9e6dd" stroke="#8eab9c" stroke-width="1.4" transform="rotate(12 78 58)"/>
+              <defs><radialGradient id="cyto"><stop offset="0" stop-color="#f7de88" stop-opacity=".55"/><stop offset="1" stop-color="#f7de88" stop-opacity="0"/></radialGradient></defs>
+            </svg>
+            <p class="a">In the cytoplasm. One glucose becomes two pyruvate.</p>
+            <p class="meta">Diagram picked from the lecture</p>
+          </div>
+        </div>
+        <button class="pill line small" type="button" id="flip-btn" aria-pressed="false">Show answer</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="feat wide" id="island" aria-labelledby="h-island">
+    <div data-ghosts="island"></div>
+    <div class="text reveal">
+      <p class="label"><i></i>Island map</p>
+      <h2 id="h-island">A study world you can <em>walk</em> through.</h2>
+      <p>Your semester becomes a small island: a hill for each course, and a house for each lecture whose windows light up as you understand it. Flags mark what’s due and mist hangs over pages you haven’t read yet, so you can see how ready you are at a glance.</p>
+    </div>
+    <div class="island-wrap reveal">
+      <div class="island-view" id="island-view">
+        <img class="island-still" src="../assets/island-dawn.webp" alt="Nota’s study island: a floating hill with houses, trees, windmills and flags for upcoming quizzes" width="1360" height="880" loading="lazy" decoding="async" />
+        <button class="island-full" id="island-full" type="button" aria-label="Show the island full screen"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <iframe id="island-live" title="The study island from the app, with made-up courses. Drag to turn it." tabindex="0"></iframe>
+      </div>
+      <p class="island-hint" id="island-hint">The real island from the app, with made-up courses. Drag to turn it, and tap anything to ask what it is.</p>
+    </div>
+  </section>
+
+  <section class="feat flip" id="chat" aria-labelledby="h-chat" style="--glow:var(--rose)">
+    <div data-ghosts="chat"></div>
+    <div class="text reveal">
+      <p class="label"><i></i>Chat</p>
+      <h2 id="h-chat">A study partner that knows your <em>courses.</em></h2>
+      <p>Ask about a concept or a deadline and get answers from your own material.</p>
+    </div>
+    <div class="demo glass reveal chat-demo" id="chat-demo">
+      <div class="chat-head"><p class="demo-title">Chat</p><span class="scope">All courses</span></div>
+      <p class="bubble me">When is my physiology midterm, and what does it cover?</p>
+      <p class="typing" aria-hidden="true"><i></i><i></i><i></i></p>
+      <div class="bubble them" aria-live="polite">
+        <p>Thursday the 17th at 10 am. It covers lectures 1 to 6, mostly membranes and transport.</p>
+        <p class="src">From your course outline, page 2</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="everything" id="everything" aria-labelledby="h-all">
+    <div data-ghosts="everything"></div>
+    <div class="reveal">
+      <p class="label"><i></i>All functions</p>
+      <h2 id="h-all">And everything <em>else.</em></h2>
+    </div>
+    <div class="wheel reveal" id="wheel" role="group" aria-label="All functions"></div>
+    <p class="wheel-hint reveal">Choose one to see it up close.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <span class="brand-s">Nota</span>
+  <span>A calm study app for science students.</span>
+  <a data-link="DOWNLOAD_URL" href="#">Get Nota</a>
+  <a data-link="WEB_APP_URL" href="#">Open web app</a>
+</footer>
+
+<!-- A page for each function (#/calendar, #/flashcards, ...), opened from the wheel above. Built by functions.js. -->
+<dialog class="fnpage" id="fnpage" aria-labelledby="fn-title"></dialog>
+
+<script src="landing.js" defer></script>
+<script src="functions.js" defer></script>
+</body>
+</html>
