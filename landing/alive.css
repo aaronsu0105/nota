@@ -79,8 +79,7 @@ html[data-theme='dark'].no-night-buddy:not(.dusk-code) .buddy { display: none; }
 }
 .buddy:focus-visible { outline-offset: -8px; border-radius: 40%; }
 .b-body { position: absolute; inset: 0; transform-origin: 50% 96%; }
-/* the day picture shares its class with the calendar demo's day card: none of the card's box */
-.b-body .bi { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; transition: opacity 0.4s ease; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.b-body .bi { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; transition: opacity 0.4s ease; }
 .b-body .night { opacity: 0; }
 html[data-theme='dark']:not(.dusk-code) .b-body .night[src] { opacity: 1; }
 html[data-theme='dark']:not(.dusk-code) .b-body .day { opacity: 0; }

@@ -227,7 +227,8 @@
 /* ---------- Calendar ---------- */
 .cal { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 24px; align-items: start; }
 .cal-main { container-type: inline-size; min-width: 0; }
-.day { display: grid; gap: 10px; padding: 18px; border-radius: 22px; background: rgb(var(--wh) / 0.66); box-shadow: 0 10px 26px rgb(var(--shadow-tint) / calc(0.1 * var(--sha))); }
+/* aside.day, not .day: the hero and buddy pictures are also .day (the day theme), and must not become cards */
+aside.day { display: grid; gap: 10px; padding: 18px; border-radius: 22px; background: rgb(var(--wh) / 0.66); box-shadow: 0 10px 26px rgb(var(--shadow-tint) / calc(0.1 * var(--sha))); }
 .day-k, .day-h { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
 .day-d { margin-top: -4px; font-family: var(--serif); font-size: 22px; }
 .day-next { display: grid; gap: 1px; padding: 12px 14px; border-radius: 16px; background: color-mix(in srgb, var(--rose) 26%, rgb(var(--wh))); }
@@ -608,10 +609,10 @@
 /* ---------- narrower screens ---------- */
 @media (max-width: 899px) {
   .cal, .fl, .ch, .li, .set, .gr-cols { grid-template-columns: minmax(0, 1fr); }
-  .day { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; }
-  .day > .day-k, .day > .day-d, .day > .day-next { grid-column: 1; }
-  .day > .day-h { grid-column: 2; grid-row: 1; }
-  .day > .todo { grid-column: 2; grid-row: 2 / span 2; }
+  aside.day { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; }
+  aside.day > .day-k, .day > .day-d, .day > .day-next { grid-column: 1; }
+  aside.day > .day-h { grid-column: 2; grid-row: 1; }
+  aside.day > .todo { grid-column: 2; grid-row: 2 / span 2; }
   .fl-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fl-shelf li.on { translate: 0 -4px; }
   .ch-log { max-height: 280px; }
@@ -637,8 +638,8 @@
   .fn-pn a { flex: 1; min-width: 0; font-size: 18px; padding: 10px 14px; }
   .fn-cta { width: 100%; }
   .fn-cta .pill.big { flex: 1; padding: 0 16px; }
-  .day { grid-template-columns: minmax(0, 1fr); }
-  .day > * { grid-column: 1 !important; grid-row: auto !important; }
+  aside.day { grid-template-columns: minmax(0, 1fr); }
+  aside.day > * { grid-column: 1 !important; grid-row: auto !important; }
   .fl-shelf { grid-template-columns: minmax(0, 1fr); }
   .fl-shelf li:nth-child(n + 3) { display: none; }
   .fl-card { aspect-ratio: auto; min-height: 290px; }
