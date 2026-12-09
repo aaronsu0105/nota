@@ -1,5 +1,7 @@
 (() => {
   const N = window.NOTA || {};
+  // this folder, so the page finds its files wherever it is served from (/landing/ or the site's front page)
+  const HERE = document.currentScript.src;
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const still = root.classList.contains('still');
@@ -147,7 +149,7 @@
       o.disconnect();
       // replace, not src: a frame's own navigation would otherwise take a step of the visitor's Back button
       asked = true;
-      live.contentWindow.location.replace(new URL(`../world/island.html${reduced ? '?still' : ''}`, location.href).href);
+      live.contentWindow.location.replace(new URL(`../world/island.html${reduced ? '?still' : ''}`, HERE).href);
     }, { rootMargin: '600px 0px' }).observe(view);
     // Off screen the scene is hidden, so it costs nothing while the visitor reads elsewhere.
     new IntersectionObserver(([e]) => (live.style.visibility = e.isIntersecting || document.fullscreenElement ? '' : 'hidden')).observe(view);

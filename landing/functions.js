@@ -5,6 +5,8 @@
    spots   the centre of each medallion, in percent of the picture's width and height. Nudge them here.
    names   true when the picture has no names on it, so the page writes them under the medallions.
    Add ?hotspots to the address to see the hotspots drawn over the picture. */
+// this folder: the page's own files are found from here, wherever the page is served from
+const HERE = document.currentScript.src;
 const WHEEL = {
   // the wheel without names, in use now
   'assets/roster.webp': {
@@ -338,8 +340,14 @@ const FN = [
   const calm = X.calm;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const img = N.ROSTER_IMAGE || '';
-  const L = WHEEL[img] || Object.values(WHEEL)[0];
+  const at = (path) => new URL(path, HERE).href;
+  const img = N.ROSTER_IMAGE ? at(N.ROSTER_IMAGE) : '';
+  const L = WHEEL[N.ROSTER_IMAGE] || Object.values(WHEEL)[0];
+  for (const f of FN) { // pictures the demos share with the rest of the site
+    const fix = (s) => s.replaceAll('src="../assets/', `src="${at('../assets/')}`);
+    f.demo = fix(f.demo);
+    for (const c of f.cards) c.m = fix(c.m);
+  }
   const byId = Object.fromEntries(FN.map((f, i) => [f.id, { ...f, i }]));
   const page = $('#fnpage'), wheel = $('#wheel');
 
@@ -350,10 +358,10 @@ const FN = [
   };
 
   /* the wheel under "And everything else.": the picture cropped to its circle, and a real button over each medallion */
-  const isDefault = img === 'assets/roster.webp';
+  const isDefault = N.ROSTER_IMAGE === 'assets/roster.webp';
   const c = L.circle, k = 100 / (2 * c.r);
   const pic = img
-    ? `<img src="${img}"${isDefault ? ` srcset="assets/roster-560.webp 560w, assets/roster.webp 1024w" sizes="(max-width: 699px) min(94vw, 520px), min(600px, 88vw)"` : ''} width="1024" height="1024" alt="Nota’s buddy under the arch, ringed by nine medallions, one for each function" loading="lazy" decoding="async" style="width:${k * 100}%;left:${-(c.x - c.r) * k}%;top:${-(c.y - c.r) * k}%" />`
+    ? `<img src="${img}"${isDefault ? ` srcset="${at('assets/roster-560.webp')} 560w, ${img} 1024w" sizes="(max-width: 699px) min(94vw, 520px), min(600px, 88vw)"` : ''} width="1024" height="1024" alt="Nota’s buddy under the arch, ringed by nine medallions, one for each function" loading="lazy" decoding="async" style="width:${k * 100}%;left:${-(c.x - c.r) * k}%;top:${-(c.y - c.r) * k}%" />`
     : '<span class="ph" aria-hidden="true"></span>';
   wheel.innerHTML = `<div class="crop">${pic}</div>` +
     FN.map((f) => {
