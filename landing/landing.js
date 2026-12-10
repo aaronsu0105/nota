@@ -59,16 +59,18 @@
   const fine = matchMedia('(pointer: fine)').matches;
   // Inside the page the island needs no close button, and vertical swipes on a phone scroll the page.
   // Flag labels sit above the legend card, so one that lands behind it still reads instead of showing as a blank pill.
-  // Under 700px wide the app shows its still picture with tappable dots: the picture fills the top of the frame and
-  // the tip and explanations sit below it, instead of the legend and time-of-day bar (so the tip only points at the
-  // dots). In a frame narrower than the app's window, an open explainer card sits above the time-of-day bar.
+  // Under 700px wide the legend and the time-of-day bar are left out, and the tip and explanations sit along the bottom.
+  // The 3D island fills the frame there; the still picture with tappable dots (less motion, or no 3D) fills its top,
+  // and the tip then only points at the dots. In a frame narrower than the app's window, an open explainer card sits
+  // above the time-of-day bar.
+  const TIP = 'div[class*="bottom-24"][class*="right-5"][class*="rounded-[22px]"]', STILL = 'body:has([class*="pb-44"]) ';
   const ISLAND_CSS = '[aria-label="Close the island"]{display:none!important}canvas{touch-action:pan-y!important}' +
     'div.overflow-hidden.absolute.inset-0>span.pointer-events-none.rounded-xl{z-index:1}' +
     '@media (max-width:699px){div[class*="left-3"][class*="top-3"][class*="rounded-[24px]"],div[class*="bottom-3"][class*="right-3"][class*="rounded-[22px]"]{display:none!important}' +
-    'div[class*="place-items-center"][class*="pb-44"]{padding:0!important;place-items:start stretch!important}div[class*="max-w-[1100px]"]{border-radius:0!important}' +
-    'div[class*="bottom-24"][class*="right-5"][class*="rounded-[22px]"]{left:12px!important;right:12px!important;bottom:12px!important;max-width:none!important}' +
-    'div[class*="bottom-24"][class*="right-5"][class*="rounded-[22px]"] p{display:none}' +
-    'div[class*="bottom-24"][class*="right-5"][class*="rounded-[22px]"]::after{content:"Tap a white dot to see what it means.";font-size:13.5px;line-height:1.35}' +
+    `${STILL}div[class*="place-items-center"][class*="pb-44"]{padding:0!important;place-items:start stretch!important}${STILL}div[class*="max-w-[1100px]"]{border-radius:0!important}` +
+    `${TIP}{left:12px!important;right:12px!important;bottom:12px!important;max-width:none!important}${TIP} p{display:none}` +
+    `${TIP}::after{content:"Drag sideways to turn it, and tap anything to ask what it is.";font-size:13.5px;line-height:1.35}` +
+    `${STILL}${TIP}::after{content:"Tap a white dot to see what it means."}` +
     'section[aria-live="polite"]{left:12px!important;bottom:12px!important;width:auto!important;right:12px!important}}' +
     '@media (min-width:700px) and (max-width:980px){[class*="w-[min(360px"]{bottom:76px!important}}';
   const wireIsland = (view) => {
@@ -76,8 +78,9 @@
     let HINT = hint.textContent, engaged = false, asked = false;
     live.addEventListener('load', () => {
       if (!asked) return;
-      // The app draws the island in 3D only in a frame 700px or wider; narrower, it is a still picture with dots.
-      if (reduced || live.clientWidth < 700) hint.textContent = HINT = 'The real island from the app, with made-up courses.';
+      // With less motion the island is a still picture with dots; otherwise it is 3D on phones too.
+      if (reduced) hint.textContent = HINT = 'The real island from the app, with made-up courses. Tap a white dot to see what it means.';
+      else if (!fine) hint.textContent = HINT = 'The real island from the app, with made-up courses. Drag sideways to turn it, and tap anything to ask what it is.';
       try {
         const win = live.contentWindow, doc = live.contentDocument;
         const style = doc.createElement('style');

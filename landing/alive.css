@@ -70,13 +70,17 @@ html[data-theme='dark'].dusk-code .dusk { opacity: 1; background: linear-gradien
   position: absolute; z-index: 2; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
   left: calc(50% - 0.5606 * var(--pw) + var(--bx) * var(--pw) / 100); top: calc(var(--by) * var(--ph) / 100);
   width: calc(var(--bw) * var(--pw) / 100); height: calc(var(--bh) * var(--ph) / 100);
-  -webkit-mask-image: linear-gradient(180deg, #000 86%, transparent); mask-image: linear-gradient(180deg, #000 86%, transparent);
 }
+/* its feet fade into the picture. The fade is on the body, not the button: a mask hides everything outside its box,
+   so on the button it cut off the head and leaf as the buddy hopped up out of it. */
+.b-body { -webkit-mask-image: linear-gradient(180deg, #000 86%, transparent); mask-image: linear-gradient(180deg, #000 86%, transparent); }
 html[data-theme='dark']:not(.dusk-code):not(.no-night-buddy) .buddy { --bx: 42.773; --by: 32.407; --bw: 24.805; --bh: 53.819; }
 html[data-theme='dark'].no-night-buddy:not(.dusk-code) .buddy { display: none; }
 @media (min-width: 1024px) {
-  .buddy { left: calc(var(--bx) * 1%); top: calc(var(--by) * 1%); width: calc(var(--bw) * 1%); height: calc(var(--bh) * 1%); -webkit-mask-image: none; mask-image: none; }
+  .buddy { left: calc(var(--bx) * 1%); top: calc(var(--by) * 1%); width: calc(var(--bw) * 1%); height: calc(var(--bh) * 1%); }
+  .b-body { -webkit-mask-image: none; mask-image: none; }
 }
+.buddy.up { z-index: 4; }
 .buddy:focus-visible { outline-offset: -8px; border-radius: 40%; }
 .b-body { position: absolute; inset: 0; transform-origin: 50% 96%; }
 .b-body .bi { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; transition: opacity 0.4s ease; }
@@ -338,4 +342,9 @@ html.still .fnpage .fn-medal span, html.still .m-float { animation: none !import
 .roster.named .rs-pic img {
   -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent 100%);
   mask-image: radial-gradient(closest-side, #000 60%, transparent 100%);
+}
+
+/* phones: two decks a row leaves room for a few letters of each name, so the shelf goes to one deck a row */
+@media (max-width: 560px) {
+  .fx-shelf { grid-template-columns: minmax(0, 1fr); gap: 6px; }
 }

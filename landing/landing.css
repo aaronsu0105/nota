@@ -274,7 +274,7 @@ body { padding-bottom: 76px; }
   .ev.short b { display: block; }
   .ev .l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .ev .s { display: inline; }
-  .drift .moved { font-size: 10px; }
+  .drift .moved { font-size: 10px; white-space: normal; line-height: 1.15; }
 }
 
 .pill.small { height: 40px; padding: 0 18px; font-size: 14px; }

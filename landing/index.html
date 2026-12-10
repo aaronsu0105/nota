@@ -14,9 +14,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="landing.css?v=mxgkpq7a" />
-<link rel="stylesheet" href="functions.css?v=mxgkpq7a" />
-<link rel="stylesheet" href="alive.css?v=mxgkpq7a" />
+<link rel="stylesheet" href="landing.css?v=mxgtslj0" />
+<link rel="stylesheet" href="functions.css?v=mxgtslj0" />
+<link rel="stylesheet" href="alive.css?v=mxgtslj0" />
 <script>
   /* The things to fill in. */
   window.NOTA = {
@@ -45,7 +45,7 @@
      [theme === 'dark' && N.ROSTER_IMAGE_NIGHT ? N.ROSTER_IMAGE_NIGHT : N.ROSTER_IMAGE, 'low']].forEach(function (p) {
       var l = document.createElement('link');
       // the paths are in the landing folder: read them from where landing.css is, so they also work from the site's root
-      l.rel = 'preload'; l.as = 'image'; l.href = new URL(p[0], document.querySelector('link[href*="landing.css?v=mxgkpq7a"]').href).href; l.setAttribute('fetchpriority', p[1]);
+      l.rel = 'preload'; l.as = 'image'; l.href = new URL(p[0], document.querySelector('link[href*="landing.css?v=mxgtslj0"]').href).href; l.setAttribute('fetchpriority', p[1]);
       document.head.appendChild(l);
     });
     if (get('nota-motion') === 'less') d.classList.add('still');
@@ -214,43 +214,7 @@
       <p>Drop in a lecture and Nota writes plain front and back cards, finds the best diagram for each, and keeps every deck on a tidy shelf.</p>
     </div>
     <!-- Nota's flashcards, as in the app: the deck shelf, then the deck open on Study. Built by landing.js. -->
-    <div class="demo glass reveal fx" id="fx">
-      <div class="fx-shelf" role="tablist" aria-label="Decks"></div>
-      <div class="fx-app" id="fx-app" role="tabpanel">
-        <div class="fx-top">
-          <span class="fx-crumb"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1.2"/><rect x="9" y="2" width="5" height="5" rx="1.2"/><rect x="2" y="9" width="5" height="5" rx="1.2"/><rect x="9" y="9" width="5" height="5" rx="1.2"/></svg>Decks</span>
-          <span class="fx-slash" aria-hidden="true">/</span>
-          <b class="fx-title" id="fx-title"></b>
-          <span class="fx-switch">Switch <kbd>D</kbd></span>
-          <span class="fx-right"><span class="fx-find">Find pictures</span><span class="fx-anki"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.6 7.4 8 10.8l3.4-3.4M2.8 13.5h10.4"/></svg>Anki</span></span>
-        </div>
-        <div class="fx-tabs" aria-hidden="true"><span class="on">Study</span><span>Cards (<i data-k="total"></i>)</span></div>
-        <div class="fx-edge">
-          <span class="fx-counts" title="New, learning, to review"><i class="n" data-k="new"></i><span>+</span><i class="l" data-k="learn"></i><span>+</span><i class="r" data-k="rev"></i></span>
-          <span class="fx-sec"><span>All sections (<i data-k="total"></i>)</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.6 3 3 3-3"/></svg></span>
-          <span class="fx-prog" data-k="prog"></span>
-          <span class="fx-tools" aria-hidden="true">
-            <svg viewBox="0 0 16 16"><rect x="2.2" y="2.6" width="11.6" height="10.8" rx="2"/><circle cx="6" cy="6.4" r="1.2"/><path d="m2.6 12 3.6-3.4 2.6 2.4 2-1.8 2.8 2.6"/></svg>
-            <svg viewBox="0 0 16 16"><path d="M8 4.2c-1.4-1-3.4-1.4-5.6-1.2v9.6c2.2-.2 4.2.2 5.6 1.2 1.4-1 3.4-1.4 5.6-1.2V3c-2.2-.2-4.2.2-5.6 1.2zM8 4.2v9.4"/></svg>
-            <svg viewBox="0 0 16 16"><rect x="2.2" y="2.6" width="11.6" height="10.8" rx="2"/><path d="M2.2 6h11.6M6.2 6v7.4"/></svg>
-          </span>
-        </div>
-        <div class="fx-stage" id="fx-stage"></div>
-        <div class="fx-row">
-          <button type="button" class="fx-show" id="fx-show">Show answer <span>Space</span></button>
-          <div class="fx-rate" id="fx-rate" hidden role="group" aria-label="How well did you know it?">
-            <button type="button" data-r="1"><b class="again">Again</b><span>&lt;1m <i>· 1</i></span></button>
-            <button type="button" data-r="2"><b class="hard">Hard</b><span>6m <i>· 2</i></span></button>
-            <button type="button" data-r="3"><b class="good">Good</b><span>10m <i>· 3</i></span></button>
-            <button type="button" data-r="4"><b class="easy">Easy</b><span>4d <i>· 4</i></span></button>
-          </div>
-        </div>
-        <div class="fx-foot" aria-hidden="true">
-          <span><svg viewBox="0 0 16 16"><path d="M8 2.6c3.2 0 5.6 2 5.6 4.8S11.2 12 8 12c-.7 0-1.3-.1-1.9-.3L3.3 13l.6-2.6C3 9.5 2.4 8.5 2.4 7.4 2.4 4.6 4.8 2.6 8 2.6z"/></svg>Ask about this card <i>A</i></span>
-          <span class="fx-keys">Space turn · 1–4 rate · Z undo · V source · P picture · D decks</span>
-        </div>
-      </div>
-    </div>
+    <div class="demo glass reveal fx" id="fx"></div>
   </section>
 
   <section class="feat wide centred" id="island" aria-labelledby="h-island">
@@ -311,8 +275,8 @@
 <!-- A page for each function (#/calendar, #/flashcards, ...), opened from the roster scene above. Built by functions.js. -->
 <dialog class="fnpage" id="fnpage" aria-labelledby="fn-title"></dialog>
 
-<script src="landing.js?v=mxgkpq7a" defer></script>
-<script src="functions.js?v=mxgkpq7a" defer></script>
-<script src="alive.js?v=mxgkpq7a" defer></script>
+<script src="landing.js?v=mxgtslj0" defer></script>
+<script src="functions.js?v=mxgtslj0" defer></script>
+<script src="alive.js?v=mxgtslj0" defer></script>
 </body>
 </html>

@@ -146,16 +146,56 @@
     pharm: { course: 'Pharmacology', hue: 'lav', name: 'Drug receptors and dose response', total: 41, due: 10, new: 6, learn: 2, rev: 8, start: 9,
       cards: [['What does a lower EC50 tell you about a drug?', 'It is more potent: less of it gives half of its maximal effect.', D.ec50, 'from Lecture 5, slide 21', 'new']] },
   };
-  const fx = $('#fx');
-  if (fx) {
-    const shelf = $('.fx-shelf', fx), stage = $('#fx-stage'), show = $('#fx-show'), rate = $('#fx-rate');
+  // Nota's flashcards, as in the app: the deck shelf, then the deck open on Study. Mounted on the page and on the
+  // Flashcards page of All functions, so each copy gets its own ids.
+  const fxMarkup = (u) => `
+  <div class="fx-shelf" role="tablist" aria-label="Decks"></div>
+  <div class="fx-app" id="fx-app${u}" role="tabpanel">
+    <div class="fx-top">
+      <span class="fx-crumb"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1.2"/><rect x="9" y="2" width="5" height="5" rx="1.2"/><rect x="2" y="9" width="5" height="5" rx="1.2"/><rect x="9" y="9" width="5" height="5" rx="1.2"/></svg>Decks</span>
+      <span class="fx-slash" aria-hidden="true">/</span>
+      <b class="fx-title" id="fx-title${u}"></b>
+      <span class="fx-switch">Switch <kbd>D</kbd></span>
+      <span class="fx-right"><span class="fx-find">Find pictures</span><span class="fx-anki"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.6 7.4 8 10.8l3.4-3.4M2.8 13.5h10.4"/></svg>Anki</span></span>
+    </div>
+    <div class="fx-tabs" aria-hidden="true"><span class="on">Study</span><span>Cards (<i data-k="total"></i>)</span></div>
+    <div class="fx-edge">
+      <span class="fx-counts" title="New, learning, to review"><i class="n" data-k="new"></i><span>+</span><i class="l" data-k="learn"></i><span>+</span><i class="r" data-k="rev"></i></span>
+      <span class="fx-sec"><span>All sections (<i data-k="total"></i>)</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.6 3 3 3-3"/></svg></span>
+      <span class="fx-prog" data-k="prog"></span>
+      <span class="fx-tools" aria-hidden="true">
+        <svg viewBox="0 0 16 16"><rect x="2.2" y="2.6" width="11.6" height="10.8" rx="2"/><circle cx="6" cy="6.4" r="1.2"/><path d="m2.6 12 3.6-3.4 2.6 2.4 2-1.8 2.8 2.6"/></svg>
+        <svg viewBox="0 0 16 16"><path d="M8 4.2c-1.4-1-3.4-1.4-5.6-1.2v9.6c2.2-.2 4.2.2 5.6 1.2 1.4-1 3.4-1.4 5.6-1.2V3c-2.2-.2-4.2.2-5.6 1.2zM8 4.2v9.4"/></svg>
+        <svg viewBox="0 0 16 16"><rect x="2.2" y="2.6" width="11.6" height="10.8" rx="2"/><path d="M2.2 6h11.6M6.2 6v7.4"/></svg>
+      </span>
+    </div>
+    <div class="fx-stage" id="fx-stage${u}"></div>
+    <div class="fx-row">
+      <button type="button" class="fx-show" id="fx-show${u}">Show answer <span>Space</span></button>
+      <div class="fx-rate" id="fx-rate${u}" hidden role="group" aria-label="How well did you know it?">
+        <button type="button" data-r="1"><b class="again">Again</b><span>&lt;1m <i>· 1</i></span></button>
+        <button type="button" data-r="2"><b class="hard">Hard</b><span>6m <i>· 2</i></span></button>
+        <button type="button" data-r="3"><b class="good">Good</b><span>10m <i>· 3</i></span></button>
+        <button type="button" data-r="4"><b class="easy">Easy</b><span>4d <i>· 4</i></span></button>
+      </div>
+    </div>
+    <div class="fx-foot" aria-hidden="true">
+      <span><svg viewBox="0 0 16 16"><path d="M8 2.6c3.2 0 5.6 2 5.6 4.8S11.2 12 8 12c-.7 0-1.3-.1-1.9-.3L3.3 13l.6-2.6C3 9.5 2.4 8.5 2.4 7.4 2.4 4.6 4.8 2.6 8 2.6z"/></svg>Ask about this card <i>A</i></span>
+      <span class="fx-keys">Space turn · 1–4 rate · Z undo · V source · P picture · D decks</span>
+    </div>
+  </div>`;
+  let fxCopies = 0;
+  const mountFx = (fx) => {
+    const u = fxCopies++ ? `-${fxCopies}` : '';
+    fx.innerHTML = fxMarkup(u);
+    const shelf = $('.fx-shelf', fx), stage = $('.fx-stage', fx), show = $('.fx-show', fx), rate = $('.fx-rate', fx);
     let deckId = null, n = 0, turned = false, counts = null, busy = false;
     const k = (key, v) => { for (const el of $$(`[data-k="${key}"]`, fx)) el.textContent = v; };
     const drawShelf = (first) => {
       const ids = profile.decks;
       shelf.innerHTML = ids.map((id, i) => {
         const d = DECKS[id];
-        return `<button type="button" role="tab" class="fx-deck" data-id="${id}" aria-selected="${id === deckId}" aria-controls="fx-app" style="--hue:var(--${d.hue});--i:${i}"><span class="ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2.4 14 5.6 8 8.8 2 5.6z"/><path d="m2 8.4 6 3.2 6-3.2M2 11l6 3.2 6-3.2"/></svg></span><span class="tx"><b>${d.name}</b><span><em>${d.due} due</em> · ${d.new} new · ${d.total} cards</span></span></button>`;
+        return `<button type="button" role="tab" class="fx-deck" data-id="${id}" aria-selected="${id === deckId}" aria-controls="fx-app${u}" style="--hue:var(--${d.hue});--i:${i}"><span class="ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2.4 14 5.6 8 8.8 2 5.6z"/><path d="m2 8.4 6 3.2 6-3.2M2 11l6 3.2 6-3.2"/></svg></span><span class="tx"><b>${d.name}</b><span><em>${d.due} due</em> · ${d.new} new · ${d.total} cards</span></span></button>`;
       }).join('');
       if (!first && !still()) $$('.fx-deck', shelf).forEach((b, i) => b.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: i * 50, easing: EASE, fill: 'backwards' }));
     };
@@ -169,7 +209,7 @@
         return;
       }
       const [q, a, dia, src] = card();
-      stage.innerHTML = `<button type="button" class="fx-card" aria-label="${q} Press to turn the card." aria-describedby="fx-hint"><span class="fx-in"><span class="fx-face front"><span class="fx-q">${q}</span><span class="fx-hint" id="fx-hint">Space to turn</span></span><span class="fx-face back" aria-hidden="true"><span class="fx-txt"><span class="fx-q2">${q}</span><span class="fx-rule"></span><span class="fx-a">${a}</span><span class="fx-src">${src}</span></span><span class="fx-dia">${dia}</span></span></span></button>`;
+      stage.innerHTML = `<button type="button" class="fx-card" aria-label="${q} Press to turn the card." aria-describedby="fx-hint${u}"><span class="fx-in"><span class="fx-face front"><span class="fx-q">${q}</span><span class="fx-hint" id="fx-hint${u}">Space to turn</span></span><span class="fx-face back" aria-hidden="true"><span class="fx-txt"><span class="fx-q2">${q}</span><span class="fx-rule"></span><span class="fx-a">${a}</span><span class="fx-src">${src}</span></span><span class="fx-dia">${dia}</span></span></span></button>`;
       turned = false;
       show.hidden = false; rate.hidden = true;
       k('prog', `${d.start + n + 1} of ${d.total}`);
@@ -181,7 +221,7 @@
       deckId = id; n = 0;
       const d = DECKS[id];
       counts = { new: d.new, learn: d.learn, rev: d.rev };
-      $('#fx-title').textContent = d.name;
+      $('.fx-title', fx).textContent = d.name;
       k('total', d.total);
       for (const b of $$('.fx-deck', shelf)) b.setAttribute('aria-selected', String(b.dataset.id === id));
       if (first || still()) { drawCard(); return; }
@@ -237,7 +277,8 @@
       if (turned && e.code === 'Space' && !e.target.closest('[data-r]')) { e.preventDefault(); answer(3); }
     });
     // 1 to 4 rate a turned card from anywhere while it is on screen, as in the app (not while typing)
-    const fxSeen = () => { const r = stage.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+    // the copy on the page stands aside while a functions page is open over it
+    const fxSeen = () => { const r = stage.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && (Boolean(fx.closest('.fnpage')) || !document.body.classList.contains('locked')); };
     document.addEventListener('keydown', (e) => {
       if (!turned || !fxSeen() || e.ctrlKey || e.metaKey || e.altKey || !['1', '2', '3', '4'].includes(e.key)) return;
       if (e.target.closest && e.target.closest('input, textarea, [contenteditable]')) return;
@@ -253,7 +294,8 @@
       if (still()) return;
       $$('.fx-deck', shelf).forEach((b, i) => b.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 460, delay: 200 + i * 70, easing: EASE, fill: 'backwards' }));
     });
-  }
+  };
+  if ($('#fx')) mountFx($('#fx'));
 
   /* ---------- calendar: blocks drop in, study blocks move, a missed one drifts on, weekends fold away ---------- */
   const weekDemo = $('#week');
@@ -432,7 +474,9 @@
       ];
       shadow.animate([{ transform: 'translateX(-50%) scale(1)', opacity: 1 }, { transform: 'translateX(-50%) scale(1.08)', opacity: 1, offset: 0.16 }, { transform: 'translateX(-50%) scale(0.62)', opacity: 0.45, offset: 0.55 }, { transform: 'translateX(-50%) scale(1.1)', opacity: 1, offset: 0.8 }, { transform: 'translateX(-50%) scale(1)', opacity: 1 }], { duration: 820, easing: 'ease-in-out' });
       setTimeout(() => burst(r.left + r.width / 2, r.top + r.height * 0.12, 7, 48), 330);
+      buddy.classList.add('up'); // above the floating cards while in the air, so its leaf never goes behind one
       await done(body.animate(k, { duration: 820, easing: 'cubic-bezier(0.3, 0.6, 0.3, 1)' }));
+      buddy.classList.remove('up');
       hopping = false;
     });
   }
@@ -593,5 +637,5 @@
   for (const b of $$('[data-qt="motion"]')) b.setAttribute('aria-pressed', String(root.classList.contains('still')));
 
   applyProfile('other', true);
-  window.Nota && (window.Nota.alive = { applyProfile, setTheme, setMotion, setWeekends, burst });
+  window.Nota && (window.Nota.alive = { applyProfile, setTheme, setMotion, setWeekends, burst, mountFx });
 })();
