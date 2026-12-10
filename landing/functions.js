@@ -100,9 +100,9 @@ const FN = [
     </div>`,
     cards: [
       { t: 'Each course, its own colour', p: 'Every course keeps one colour across the calendar, the library and its decks. Choose glow, calm or bold in settings.',
-        m: `<div class="m-colour" data-mode="glow"><div class="m-blocks"><i style="--c:var(--mint)"></i><i style="--c:var(--rose)"></i><i style="--c:var(--lav)"></i></div>${seg('Calendar colour', ['Glow', 'Calm', 'Bold'], 'Glow', 'data-colour')}</div>` },
+        m: '<img class="m-shot fit" src="assets/app-set-colour.webp" alt="Nota’s Calendar colour setting: Calm, Glow or Bold" loading="lazy" decoding="async" />' },
       { t: 'Weekends, only if you want them', p: 'Hide weekends and the week shows Monday to Friday. Anything on a weekend still shows as a small note beside Friday or Monday.',
-        m: '<div class="m-weeks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="we"></i><i class="we"></i></div>' },
+        m: '<img class="m-shot fit" src="assets/app-cal-weekends.webp" alt="Nota’s Hide weekends setting: the week shows Monday to Friday, and weekend items show as a small note" loading="lazy" decoding="async" />' },
       { t: 'Missed study drifts forward', p: 'A study block you missed moves to the next free time instead of piling up. To-dos stay on your list as overdue until you tick or drop them.',
         m: '<div class="m-drift" aria-hidden="true"><span>Mon</span><span>Tue</span><i></i></div>' },
       { t: 'Deadlines from school email, after you look', p: 'Connect your school Outlook, read only. What it finds waits in a review list, and nothing reaches the calendar until you accept it.',
@@ -117,13 +117,13 @@ const FN = [
     demo: '<div class="fx fn-fx" data-fx></div>',
     cards: [
       { t: 'Titles that say what’s inside', p: 'Every deck gets a title from what is in it, with what is due and when you last studied it. Press D to switch decks while you study.',
-        m: '<div class="m-title" aria-hidden="true"><i></i><b>Ion pumps and channels</b><span>Physiology · 18 cards · 4 due</span></div>' },
+        m: '<img class="m-shot fit" src="assets/app-fx-titles.webp" alt="Three decks on Nota’s flashcard shelf, each titled after what is in it, with cards due and new" loading="lazy" decoding="async" />' },
       { t: 'One deck per picture review', p: 'The pictures you pick from a lecture become their own deck by default. Merging, moving or splitting decks is there when you want it, and each change undoes with one tap.',
         m: '<div class="m-pics" aria-hidden="true"><span class="p"></span><span class="p"></span><span class="p"></span><span class="arrow">→</span><span class="deck">Its own deck</span><span class="merge">Merge</span></div>' },
       { t: 'The right diagram, found for you', p: 'For each card, Nota looks through the lecture’s slides for the clearest picture of its term, and shows it large. You can always swap it.',
         m: '<div class="m-find" aria-hidden="true"><span></span><span class="hit"><i></i></span><span></span></div>' },
       { t: 'Flip and rate', p: 'Space shows the answer; then rate it Again, Hard, Good or Easy. Hard cards come back sooner, easy ones later.',
-        m: '<div class="m-flip" aria-hidden="true"><div class="m-card"><span>Q</span><span>A</span></div><div class="m-rates"><i>Again</i><i>Hard</i><i>Good</i><i>Easy</i></div></div>' },
+        m: '<img class="m-shot fit" src="assets/app-fx-rate.webp" alt="A turned card in Nota with Again, Hard, Good and Easy below it" loading="lazy" decoding="async" />' },
     ],
     how: [['Pick the pictures', 'Go through a lecture’s slides; Nota suggests which pictures make good cards, and you add or skip.'], ['Cards are written', 'A plain front and back from the lecture, with the diagram shown large.'], ['Study a little each day', 'Rate each card; the shelf shows what’s due and when you last studied.']],
   },
@@ -159,7 +159,7 @@ const FN = [
     </div>`,
     cards: [
       { t: 'Everything in one box', p: 'Places in the app, courses, deadlines, documents, notes and topics answer in one list as you type. None of it spends AI credits.',
-        m: '<div class="m-keys" aria-hidden="true"><kbd>Ctrl</kbd><span>+</span><kbd class="k">K</kbd><div class="m-pal"><i></i><i></i><i></i></div></div>' },
+        m: '<img class="m-shot fit" src="assets/app-se-box.webp" alt="Nota’s Find anything box: typing membrane finds the note Resting membrane potential" loading="lazy" decoding="async" />' },
       { t: 'Straight to the page', p: 'Passages inside your documents show with the matching words marked and the page they’re on. Enter opens it right there.',
         m: '<div class="m-page" aria-hidden="true"><i></i><i></i><i class="hit"></i><i></i><span>page 14</span></div>' },
       { t: 'See how it connects', p: 'Ctrl+Enter opens a result on the map instead, so a search is also a way into how topics connect across your courses.',
@@ -232,7 +232,7 @@ const FN = [
     </div>`,
     cards: [
       { t: 'Courses as soft colour cards', p: 'Each course keeps its colour everywhere, as a soft wash rather than a slab. New files wait under Unfiled until you place them.',
-        m: '<div class="m-soft" aria-hidden="true"><i style="--c:var(--mint)"></i><i style="--c:var(--rose)"></i><i style="--c:var(--lav)"></i></div>' },
+        m: '<img class="m-shot fit" src="assets/app-li-courses.webp" alt="Course cards in Nota’s library, each in its colour, with what is next and the grade so far" loading="lazy" decoding="async" />' },
       { t: 'A lecture keeps everything', p: 'Slides, recording, pictures and objectives stay with the lecture they belong to. Each lecture has one Study button.',
         m: '<div class="m-chips" aria-hidden="true"><b>Lecture 4</b><i>Slides</i><i>Recording</i><i>Pictures</i><i>Objectives</i></div>' },
       { t: 'Tick it off', p: 'Tick a lecture when you’re done and the course’s ring fills. It’s the same list the plan reads from.',
@@ -301,11 +301,11 @@ const FN = [
     </div>`,
     cards: [
       { t: 'Type what each piece is worth', p: 'List each assessment, what it is worth and the mark that came back. It saves by itself as you type, and the worth is in your course outline if you need to look.',
-        m: '<div class="m-row" aria-hidden="true"><span>Midterm</span><span>30%</span><span class="typed">76</span><span class="adds">+22.8</span></div>' },
+        m: '<img class="m-shot fit" src="assets/app-gr-worth.webp" alt="Nota’s grades table: each assessment with its worth, your mark and what it adds" loading="lazy" decoding="async" />' },
       { t: 'The answer first', p: 'Your mark so far in an arc of a hundred ticks, then what is already in the bank and the best you can still finish with.',
-        m: '<div class="m-three" aria-hidden="true"><p><b>86</b>so far</p><p><b>26</b>in the bank</p><p><b>96</b>best possible</p></div>' },
+        m: '<img class="m-shot fit" src="assets/app-gr-answer.webp" alt="Nota’s grade so far, 78.3% on the 40% marked, with what is in the bank, the best possible and the target" loading="lazy" decoding="async" />' },
       { t: 'What you need from here', p: 'Say what you are aiming for and Nota says, in one sentence, what you need on what is left. The target stands as one tall tick among the hundred.',
-        m: '<div class="m-need" data-need><button type="button" aria-label="Lower the target">−</button><p aria-live="polite">You need <b data-n>77</b>% on the 70% still to come to finish with <b data-t>80</b>%.</p><button type="button" aria-label="Raise the target">+</button></div>' },
+        m: '<img class="m-shot fit" src="assets/app-gr-need.webp" alt="Nota saying you need 81.2% on the 60% still to come to finish with 80%, above a line to the target" loading="lazy" decoding="async" />' },
       { t: 'Marks from school email, after you look', p: 'With school email connected, a posted mark waits for you to look at it, with its worth found in the course outline. Nothing is added until you accept it.',
         m: review('From school email', 'Pathology midterm mark posted: 74', 'Added to Pathology.') },
     ],
@@ -332,13 +332,13 @@ const FN = [
     </div>`,
     cards: [
       { t: 'Navigation, top or left', p: 'A bar across the top, or a rail down the left side with icons alone or with their names.',
-        m: '<div class="m-nav" aria-hidden="true"><i class="bar"></i><i class="pg"></i></div>' },
+        m: '<img class="m-shot fit" src="assets/app-set-nav.webp" alt="Nota’s Navigation setting: a bar across the top, or a rail down the left side" loading="lazy" decoding="async" />' },
       { t: 'Your profile card', p: 'A warm card with the buddy as your picture, your name and three quiet numbers. Nota has no accounts: telling it your name is all there is.',
-        m: '<div class="m-prof" aria-hidden="true"><img src="../assets/buddy-happy-sm.webp" alt="" width="300" height="300" /><p><b>Maya</b><span>12 · 860 · 14</span></p></div>' },
+        m: '<img class="m-shot fit" src="assets/app-set-card.webp" alt="Nota’s setting for your profile card in the calendar panel" loading="lazy" decoding="async" />' },
       { t: 'Colour, from glow to bold', p: 'Glow lights each course’s colour softly, calm makes it quieter, and bold makes it solid. Dark mode is the same scene at night.',
-        m: '<div class="m-sw" aria-hidden="true"><i style="--c:var(--mint)"></i><i style="--c:var(--rose)"></i><i style="--c:var(--lav)"></i><i style="--c:var(--sun)"></i></div>' },
+        m: '<img class="m-shot fit" src="assets/app-set-colour.webp" alt="Nota’s Calendar colour setting: Calm, Glow or Bold" loading="lazy" decoding="async" />' },
       { t: 'Eco mode', p: 'No blur and nothing moving: lighter on the battery, and still. Reminders can be turned down if they’re too loud.',
-        m: '<div class="m-eco" aria-hidden="true"><i></i><i></i></div>' },
+        m: '<img class="m-shot fit" src="assets/app-set-eco.webp" alt="Nota’s Eco mode setting: no blur and nothing moving" loading="lazy" decoding="async" />' },
     ],
     how: [['Open settings', 'The sliders button in the top bar opens one calm window.'], ['Everything on one page', 'A sidebar of sections and one scrolling page, so every setting is found by looking.'], ['Set it and leave it', 'Everyday tools stay where you use them; only preferences live here.']],
   },
@@ -686,7 +686,6 @@ const FN = [
       if ($('.cal-main', root).clientWidth < 480) { week.dataset.weekends = 'hidden'; $('[data-weekends]', root).setAttribute('aria-checked', 'true'); }
       const d = $('[data-drift]', root);
       if (calm()) d.classList.add('go'); else later(() => d.classList.add('go'), 1600);
-      $('[data-colour]', root).addEventListener('pick', (e) => ($('.m-colour', root).dataset.mode = e.detail));
     },
     flashcards(root) {
       common(root);
@@ -897,13 +896,6 @@ const FN = [
       $('.gr-add', root).addEventListener('click', () => { COURSES[ci].items.push(['', 0, null]); table(); $$('tbody tr:last-child input', root)[0]?.focus(); });
       list.addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (!b) return; ci = +b.dataset.c; table(); });
       table();
-      const need = $('[data-need]', root);
-      let tg = 80;
-      const upd = () => { $('[data-t]', need).textContent = tg; $('[data-n]', need).textContent = Math.round(Math.max(0, ((tg - 25.9) / 70) * 100)); };
-      const [lo, hi] = $$('button', need);
-      lo.addEventListener('click', () => { tg = Math.max(60, tg - 5); upd(); });
-      hi.addEventListener('click', () => { tg = Math.min(95, tg + 5); upd(); });
-      upd();
     },
     settings(root) {
       common(root);

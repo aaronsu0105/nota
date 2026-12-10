@@ -164,6 +164,8 @@
 .fcard > p { margin: 0 4px; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
 .mini:has(.m-shot) { padding: 0; aspect-ratio: 16 / 9; }
 .m-shot { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+/* a piece of the app (a row, a panel) shown whole, floating in the card */
+.m-shot.fit { inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); object-fit: contain; filter: drop-shadow(0 6px 14px rgb(var(--shadow-tint) / 0.16)); }
 .mini {
   position: relative; display: grid; place-items: center; min-height: 136px; padding: 12px; border-radius: 18px; overflow: hidden;
   background: linear-gradient(160deg, color-mix(in srgb, var(--t) 26%, rgb(var(--wh) / 0.7)), rgb(var(--wh) / 0.5));
