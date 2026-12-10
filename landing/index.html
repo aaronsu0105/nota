@@ -14,9 +14,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="landing.css?v=mxgutabg" />
-<link rel="stylesheet" href="functions.css?v=mxgutabg" />
-<link rel="stylesheet" href="alive.css?v=mxgutabg" />
+<link rel="stylesheet" href="landing.css?v=mxgvnhky" />
+<link rel="stylesheet" href="functions.css?v=mxgvnhky" />
+<link rel="stylesheet" href="alive.css?v=mxgvnhky" />
 <script>
   /* The things to fill in. */
   window.NOTA = {
@@ -45,7 +45,7 @@
      [theme === 'dark' && N.ROSTER_IMAGE_NIGHT ? N.ROSTER_IMAGE_NIGHT : N.ROSTER_IMAGE, 'low']].forEach(function (p) {
       var l = document.createElement('link');
       // the paths are in the landing folder: read them from where landing.css is, so they also work from the site's root
-      l.rel = 'preload'; l.as = 'image'; l.href = new URL(p[0], document.querySelector('link[href*="landing.css?v=mxgutabg"]').href).href; l.setAttribute('fetchpriority', p[1]);
+      l.rel = 'preload'; l.as = 'image'; l.href = new URL(p[0], document.querySelector('link[href*="landing.css?v=mxgvnhky"]').href).href; l.setAttribute('fetchpriority', p[1]);
       document.head.appendChild(l);
     });
     if (get('nota-motion') === 'less') d.classList.add('still');
@@ -275,8 +275,8 @@
 <!-- A page for each function (#/calendar, #/flashcards, ...), opened from the roster scene above. Built by functions.js. -->
 <dialog class="fnpage" id="fnpage" aria-labelledby="fn-title"></dialog>
 
-<script src="landing.js?v=mxgutabg" defer></script>
-<script src="functions.js?v=mxgutabg" defer></script>
-<script src="alive.js?v=mxgutabg" defer></script>
+<script src="landing.js?v=mxgvnhky" defer></script>
+<script src="functions.js?v=mxgvnhky" defer></script>
+<script src="alive.js?v=mxgvnhky" defer></script>
 </body>
 </html>

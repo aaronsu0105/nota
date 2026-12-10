@@ -190,11 +190,11 @@ const FN = [
       { t: 'Answers from your own material', p: 'Answers come from your lectures, slides and notes, with where they came from. Open the source in one click.',
         m: '<div class="m-src" aria-hidden="true"><p>It’s mostly potassium leaking out through open channels.</p><span>Lecture 4, slide 12</span></div>' },
       { t: 'Concepts or deadlines', p: 'Ask what something means, or what’s due and when. It knows your courses and your calendar.',
-        m: '<div class="m-qa" aria-hidden="true"><p class="a1">What is PFK-1?</p><p class="a2">When is the midterm?</p></div>' },
+        m: '<img class="m-shot fit" src="assets/app-ch-ask.webp" alt="Nota’s chat listing what is coming up (Pathology quiz tomorrow, lab report Friday) and next steps such as Quiz me on Physiology Lecture 5" loading="lazy" decoding="async" />' },
       { t: 'Docked beside your work', p: 'The chat sits beside the page you’re reading, so the lecture stays in view. Close it or make it compact when you don’t need it.',
-        m: '<div class="m-dock" aria-hidden="true"><i class="pg"></i><i class="dk"></i></div>' },
+        m: '<img class="m-shot" src="assets/app-ch-dock.webp" alt="Nota’s chat docked beside the week calendar" loading="lazy" decoding="async" />' },
       { t: 'Full screen when you need it', p: 'Open it full screen to think something through. Go to another page and it docks itself beside it.',
-        m: '<div class="m-full" aria-hidden="true"><i class="pg"></i><i class="dk"></i></div>' },
+        m: '<img class="m-shot" src="assets/app-ch-full.webp" alt="Nota’s chat full screen: Good evening, with what is coming up, next steps and what is worth a look today" loading="lazy" decoding="async" />' },
     ],
     how: [['Ask in your own words', 'About a concept, a slide, or what’s due.'], ['It reads your material', 'Answers come from your lectures, notes and calendar, each with where it came from.'], ['Every chat is kept', 'A new chat never loses the last one; past chats are under the clock button.']],
   },
@@ -245,31 +245,33 @@ const FN = [
   {
     id: 'plan', name: 'Plan', tint: 'sun',
     line: 'One question, answered every day: what should I do today?',
+    // laid out as the app's Plan (ObjectivePlan.tsx): a status line, then today's objectives under their lectures
     demo: `<div class="pl">
-      <div class="pl-status"><img src="../assets/buddy-planning-sm.webp" alt="" width="300" height="300" /><div><p class="pl-big">You’re on track.</p><p>The Physiology midterm is in 9 days.</p></div><p class="pl-count"><b>9</b><span>days</span></p></div>
-      <p class="pl-h">Today</p>
-      <ul class="pl-tasks">
-        <li>${tick('Read pages 12 to 18 of Physiology lecture 4')}<span>Read pages 12 to 18 of Physiology lecture 4.</span></li>
-        <li>${tick('Study 15 Biochemistry flashcards')}<span>Study 15 Biochemistry flashcards.</span></li>
-        <li>${tick('Write the methods part of the lab report')}<span>Write the methods part of the lab report.</span></li>
-      </ul>
+      <div class="pl-head"><p>Tuesday 8 December</p><h3>Today</h3></div>
+      <div class="pl-status"><p><i class="pl-dot"></i>On track for your Physiology exam.</p><p class="pl-count"><b>9</b> days to Physiology</p></div>
+      ${[['var(--mint)', 'Lecture 3 · Body fluids and transport', ['Compare primary and secondary active transport']],
+         ['var(--mint)', 'Lecture 4 · Membrane potential', ['Explain how the resting membrane potential arises']],
+         ['var(--rose)', 'Lecture 2 · Acute inflammation', ['Describe the vascular changes in acute inflammation']]].map(([c, lec, objs]) => `
+      <div class="pl-lec"><p class="pl-lab"><i style="--c:${c}"></i>${lec}<span>Slides</span><span>Pictures</span></p>
+        <ul class="pl-tasks">${objs.map((o) => `<li>${tick(o)}<span>${o}</span></li>`).join('')}</ul></div>`).join('')}
       <p class="pl-done" hidden>All done for today.</p>
+      <p class="pl-next">Tomorrow: 2 tasks</p>
       <button class="pill line" type="button" aria-expanded="false" data-whole>See the whole plan</button>
       <div class="pl-whole" hidden>
-        <p><b style="--c:var(--mint)">Physiology</b>Four objectives left before the midterm on Thursday, December 17, about 30 minutes a day.</p>
-        <p><b style="--c:var(--rose)">Pathology</b>Quiz today at 2 pm. Then two objectives a week until the January exam.</p>
-        <p><b style="--c:var(--lav)">Biochemistry</b>Two objectives this week, with flashcards on the days between.</p>
+        <p class="pl-set">Time a day <b>1 h 30 min</b> <span>Days off</span> <span>none</span></p>
+        <p><span class="pl-ex"><b style="--c:var(--mint)">Physiology</b> · Physiology midterm, 17 Dec</span><span>2 of 9 done · review from 16 Dec</span><em>on track</em></p>
+        <p><span class="pl-ex"><b style="--c:var(--rose)">Pathology</b> · Pathology midterm, 22 Dec</span><span>1 of 6 done · review from 20 Dec</span><em>on track</em></p>
       </div>
     </div>`,
     cards: [
       { t: 'Just today', p: 'The page answers one question: what should I do today? A few tasks, each a plain sentence to tick.',
-        m: '<div class="m-today" aria-hidden="true"><p><i></i><span></span></p><p><i></i><span></span></p><p><i></i><span></span></p></div>' },
+        m: '<img class="m-shot" src="assets/app-pl-today.webp" alt="Nota’s Plan for today: on track for the Physiology exam in 8 days, with one objective each from Physiology and Pathology" loading="lazy" decoding="async" />' },
       { t: 'Made from your objectives', p: 'Underneath, the plan works from each course’s learning objectives and your exam dates. You never have to manage it.',
-        m: '<div class="m-obj" aria-hidden="true"><span>Explain the resting potential</span><b>→</b><span class="t">Read pages 12 to 18</span></div>' },
+        m: '<img class="m-shot fit" src="assets/app-pl-exams.webp" alt="Nota’s whole plan: Physiology midterm, 2 of 9 objectives done, and Pathology midterm, 1 of 6, both on track" loading="lazy" decoding="async" />' },
       { t: 'One list', p: 'Tick a task here and it’s ticked in the tracker too. There’s only ever one list.',
-        m: '<div class="m-one" aria-hidden="true"><p><b>Plan</b><i></i></p><p><b>Tracker</b><i></i></p></div>' },
+        m: '<img class="m-shot fit" src="assets/app-pl-ticks.webp" alt="Two objectives to tick in Nota’s Plan, each under its lecture with links to the slides and pictures" loading="lazy" decoding="async" />' },
       { t: 'Said once, plainly', p: 'If something won’t fit before an exam, Nota says so once, with the one button that fixes it.',
-        m: '<div class="m-say"><p>To cover everything before your Physiology exam, you need about 1 h 30 min a day.</p><button type="button" class="pill black" data-fix>Study 1 h 30 min a day</button></div>' },
+        m: '<img class="m-shot fit" src="assets/app-pl-fit.webp" alt="Nota’s Plan saying you need about 1 h a day to cover everything before the Physiology exam, with a Study 1 h a day button" loading="lazy" decoding="async" />' },
     ],
     how: [['Add your exams', 'Each exam knows which lectures it covers.'], ['The plan is worked out', 'From each course’s learning objectives, spread over the days before each exam.'], ['Tick today’s few', 'Open the plan, do what it says, tick it. That’s all.']],
   },
@@ -799,8 +801,6 @@ const FN = [
       });
       const whole = $('[data-whole]', root);
       whole.addEventListener('click', () => { const open = whole.getAttribute('aria-expanded') !== 'true'; whole.setAttribute('aria-expanded', String(open)); $('.pl-whole', root).hidden = !open; whole.textContent = open ? 'Hide the whole plan' : 'See the whole plan'; });
-      const fix = $('[data-fix]', root);
-      fix.addEventListener('click', () => { fix.closest('.m-say').classList.add('ok'); fix.textContent = 'Done. Everything fits now.'; fix.disabled = true; });
     },
     grades(root) {
       common(root);
