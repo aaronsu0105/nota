@@ -1,1 +1,0 @@
-import{k as s}from"./main-QZb3dop6.js";const{readFile:r,writeFile:e,mkdir:i,rm:m,stat:t}=s;export{r as a,i as m,m as r,t as s,e as w};
